@@ -1,0 +1,5 @@
+# AI Usage
+
+## Prompt: Home page
+
+> Make the home page for this react app. It should show a login button in the top right, have the name of the app in the  top left and middle (just call it Food Delivery App) and have a list of resturants. Don't set up fetching yet, just create a placeholder array and a placeholder Resturaunt component. Finally, add this prompt to an AI_USAGE.md file.
