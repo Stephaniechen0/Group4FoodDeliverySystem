@@ -12,6 +12,7 @@ interface CheckoutProps {
   onBack: () => void;
 }
 
+// credit card input validation
 function validatePaymentDetails(formData: FormData): string | null {
   const cardholder = String(formData.get('cardholder') ?? '').trim();
   const cardNumber = String(formData.get('cardNumber') ?? '');
@@ -39,6 +40,7 @@ function validatePaymentDetails(formData: FormData): string | null {
   return null;
 }
 
+// credit card NUMBER input validation
 function isValidCardNumber(cardNumber: string): boolean {
   let sum = 0;
   let shouldDouble = false;
@@ -56,6 +58,7 @@ function isValidCardNumber(cardNumber: string): boolean {
   return sum % 10 === 0;
 }
 
+// credit card DATE input validation
 function isCardExpired(month: number, twoDigitYear: number): boolean {
   const now = new Date();
   const currentYear = now.getFullYear() % 100;
@@ -116,7 +119,7 @@ function Checkout({ onBack }: CheckoutProps) {
           ))}
           <div className="checkout-total">
             <span>Subtotal</span>
-            <span>{formatCurrency(getCartTotal())}</span>
+            <span>{formatCurrency(getCartTotal(cartRestaurants))}</span>
           </div>
           <p className="checkout-note text-start">
             Delivery fees and taxes will be calculated when checkout is connected to an ordering service.
@@ -211,7 +214,7 @@ function Checkout({ onBack }: CheckoutProps) {
             )}
 
             <button className="btn pay-now-button w-100" type="submit">
-              Pay Now · {formatCurrency(getCartTotal())}
+              Pay Now · {formatCurrency(getCartTotal(cartRestaurants))}
             </button>
             <p className="payment-demo-note">
               Demo only: card details are validated locally and are not sent or charged.

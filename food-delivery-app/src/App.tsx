@@ -12,19 +12,9 @@ function AppRoutes() {
     <Routes>
       <Route path="/" element={<Login />} />
 
-      <Route
-        path="/cart"
-        element={
-          <Cart onCheckout={() => navigate('/checkout')} />
-        }
-      />
+      <Route path="/cart" element={<Cart onCheckout={() => navigate('/checkout')} />}/>
 
-      <Route
-        path="/checkout"
-        element={
-          <Checkout onBack={() => navigate('/cart')} />
-        }
-      />
+      <Route path="/checkout" element={<Checkout onBack={() => navigate('/cart')} />}/>
 
       <Route path="*" element={<NotFound />} />
     </Routes>

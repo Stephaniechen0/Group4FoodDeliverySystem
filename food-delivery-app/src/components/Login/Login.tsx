@@ -6,6 +6,7 @@ function Login() {
   const navigate = useNavigate();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    // during successful submit, navigate to the cart
     event.preventDefault();
     navigate('/cart');
   }

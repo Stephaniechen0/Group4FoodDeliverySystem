@@ -1,4 +1,9 @@
+
 import './CartCheckout.css';
+
+interface CartProps {
+  onCheckout: () => void;
+}
 
 export interface CartItem {
   id: string;
@@ -15,6 +20,9 @@ export interface CartRestaurant {
   items: CartItem[];
 }
 
+// Keep this export because Checkout.tsx imports it.
+// An empty array displays the empty-cart message.
+// export const cartRestaurants: CartRestaurant[] = [];
 export const cartRestaurants: CartRestaurant[] = [
   {
     id: 'sunny-side',
@@ -24,14 +32,14 @@ export const cartRestaurants: CartRestaurant[] = [
       {
         id: 'avocado-toast',
         name: 'Avocado Toast',
-        description: 'Sourdough, smashed avocado, chili flakes',
+        description: 'Fresh avocado on toasted sourdough',
         quantity: 1,
-        price: 12.5,
+        price: 12.50,
       },
       {
         id: 'berry-bowl',
-        name: 'Berry Smoothie Bowl',
-        description: 'Mixed berries, granola, honey',
+        name: 'Berry Bowl',
+        description: 'Fresh berries with granola and yogurt',
         quantity: 2,
         price: 9.25,
       },
@@ -39,13 +47,13 @@ export const cartRestaurants: CartRestaurant[] = [
   },
   {
     id: 'little-oven',
-    name: 'The Little Oven',
-    deliveryTime: '25–35 min',
+    name: 'Little Oven',
+    deliveryTime: '30–40 min',
     items: [
       {
         id: 'margherita',
         name: 'Margherita Pizza',
-        description: 'Fresh mozzarella, basil, tomato',
+        description: 'Tomato, mozzarella, and fresh basil',
         quantity: 1,
         price: 16.75,
       },
@@ -54,131 +62,152 @@ export const cartRestaurants: CartRestaurant[] = [
 ];
 
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-  }).format(amount);
+  return `$${amount.toFixed(2)}`;
 }
 
-export function getCartTotal(): number {
-  return cartRestaurants.reduce(
-    (restaurantTotal, restaurant) =>
-      restaurantTotal +
+export function getCartTotal(restaurants: CartRestaurant[]): number {
+  return restaurants.reduce((total, restaurant) => {
+    return (
+      total +
       restaurant.items.reduce(
-        (itemTotal, item) => itemTotal + item.price * item.quantity,
-        0,
-      ),
-    0,
-  );
-}
-
-interface CartProps {
-  onCheckout: () => void;
+        (subtotal, item) => subtotal + item.price * item.quantity,
+        0
+      )
+    );
+  }, 0);
 }
 
 function Cart({ onCheckout }: CartProps) {
   const itemCount = cartRestaurants.reduce(
     (total, restaurant) =>
-      total + restaurant.items.reduce((count, item) => count + item.quantity, 0),
-    0,
+      total +
+      restaurant.items.reduce(
+        (count, item) => count + item.quantity,
+        0
+      ),
+    0
   );
 
+  const subtotal = getCartTotal(cartRestaurants);
+  const tax = subtotal * 0.09;
+  const deliveryFee = itemCount > 0 ? 2.99 : 0;
+  const total = subtotal + tax + deliveryFee;
+
+  const isCartEmpty = itemCount === 0;
+
   return (
-    <main className="cart-page">
-      <header className="cart-header">
-        <a className="cart-brand" href="/" aria-label="Food Delivery home">
-          <span className="cart-brand-mark" aria-hidden="true">:)</span>
-          Food Delivery Service
-        </a>
-        <span className="cart-header-label">YOUR CART</span>
-      </header>
-
-      <div className="container cart-container">
-        <div className="cart-title-row">
-          <div>
-            <p className="cart-eyebrow">ALMOST THERE</p>
-            <h1>Your cart</h1>
-            <p className="cart-subtitle">
-              {itemCount} items from {cartRestaurants.length} restaurants
-            </p>
-          </div>
-          <span className="cart-bag-icon" aria-hidden="true">🛍️</span>
+    <main className="cart-page container py-5">
+      <div className="row mb-4">
+        <div className="col-12">
+          <h1 className="fw-bold">Your Cart</h1>
+          <p className="text-muted">
+            Review your items before checking out.
+          </p>
         </div>
+      </div>
 
-        <div className="row g-4 align-items-start">
-          <div className="col-lg-8">
-            {cartRestaurants.map((restaurant) => {
-              const restaurantTotal = restaurant.items.reduce(
-                (total, item) => total + item.price * item.quantity,
-                0,
-              );
+      <div className="row g-4 align-items-start">
+        {/* LEFT SIDE */}
+        <section className="col-lg-8">
+          {isCartEmpty ? (
+            <div className="empty-cart text-center p-5 border rounded">
+              <h3 className="fw-bold mb-3">Your cart is empty</h3>
+              <p className="text-muted mb-4">
+                You haven't added any food items to your cart yet.
+              </p>
+              <a href="/" className="btn btn-primary">
+                Browse Restaurants
+              </a>
+            </div>
+          ) : (
+            <>
+              {cartRestaurants.map((restaurant) => (
+                <div
+                  className="restaurant-card card mb-4"
+                  key={restaurant.id}
+                >
+                  <div className="card-body">
+                    <h4 className="fw-bold mb-3">
+                      {restaurant.name}
+                    </h4>
 
-              return (
-                <section className="restaurant-card" key={restaurant.id}>
-                  <div className="restaurant-heading">
-                    <div className="restaurant-avatar" aria-hidden="true">🍽️</div>
-                    <div>
-                      <h2>{restaurant.name}</h2>
-                      <p>{restaurant.deliveryTime} · Delivery</p>
-                    </div>
-                    <span className="restaurant-item-count">
-                      {restaurant.items.length} {restaurant.items.length === 1 ? 'item' : 'items'}
-                    </span>
-                  </div>
+                    <p className="text-muted">
+                      Delivery time: {restaurant.deliveryTime}
+                    </p>
 
-                  <div className="cart-items">
                     {restaurant.items.map((item) => (
-                      <article className="cart-item" key={item.id}>
-                        <div className="cart-item-details">
-                          <h3>{item.name}</h3>
-                          <p>{item.description}</p>
-                          <span className="cart-item-quantity">Qty {item.quantity}</span>
+                      <div
+                        className="cart-item d-flex justify-content-between align-items-center border-bottom py-3"
+                        key={item.id}
+                      >
+                        <div>
+                          <h6 className="mb-1">{item.name}</h6>
+                          <p className="text-muted mb-0">
+                            {item.description}
+                          </p>
+                          <p className="text-muted mb-0">
+                            Quantity: {item.quantity}
+                          </p>
                         </div>
-                        <div className="cart-item-prices">
-                          <span className="cart-unit-price">
-                            {formatCurrency(item.price)} each
-                          </span>
-                          <strong>{formatCurrency(item.price * item.quantity)}</strong>
+
+                        <div className="fw-semibold">
+                          {formatCurrency(item.price * item.quantity)}
                         </div>
-                      </article>
+                      </div>
                     ))}
                   </div>
+                </div>
+              ))}
+            </>
+          )}
+        </section>
 
-                  <div className="restaurant-subtotal">
-                    <span>Restaurant subtotal</span>
-                    <strong>{formatCurrency(restaurantTotal)}</strong>
-                  </div>
-                </section>
-              );
-            })}
-          </div>
+        {/* RIGHT SIDE: ALWAYS VISIBLE */}
+        <aside className="col-lg-4">
+          <div className="order-summary card">
+            <div className="card-body">
+              <h4 className="fw-bold mb-4">Order Summary</h4>
 
-          <aside className="col-lg-4">
-            <section className="order-summary">
-              <h2>Order summary</h2>
-              <div className="summary-row">
+              <div className="d-flex justify-content-between mb-3">
                 <span>Items ({itemCount})</span>
-                <strong>{formatCurrency(getCartTotal())}</strong>
+                <span>{formatCurrency(subtotal)}</span>
               </div>
-              <div className="summary-row">
-                <span>Delivery &amp; fees</span>
-                <span>Calculated at checkout</span>
+
+              <div className="d-flex justify-content-between mb-3">
+                <span>Delivery Fee</span>
+                <span>{formatCurrency(deliveryFee)}</span>
               </div>
-              <div className="summary-total">
-                <span>Subtotal</span>
-                <strong>{formatCurrency(getCartTotal())}</strong>
+
+              <div className="d-flex justify-content-between mb-3">
+                <span>Estimated Tax (9%)</span>
+                <span>{formatCurrency(tax)}</span>
               </div>
+
+              <hr />
+
+              <div className="d-flex justify-content-between mb-4">
+                <h5 className="fw-bold">Total</h5>
+                <h5 className="fw-bold">
+                  {formatCurrency(total)}
+                </h5>
+              </div>
+
               <button
-                className="btn checkout-button w-100"
+                className="btn btn-primary w-100"
+                disabled={isCartEmpty}
                 onClick={onCheckout}
-                type="button"
               >
-                Continue to checkout <span aria-hidden="true">→</span>
+                Proceed to Checkout
               </button>
-              <p className="checkout-note">Delivery fees and taxes are calculated at checkout.</p>
-            </section>
-          </aside>
-        </div>
+
+              {isCartEmpty && (
+                <p className="text-muted text-center small mt-3 mb-0">
+                  Add items to your cart to proceed.
+                </p>
+              )}
+            </div>
+          </div>
+        </aside>
       </div>
     </main>
   );
