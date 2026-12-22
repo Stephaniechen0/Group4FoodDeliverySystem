@@ -5,11 +5,14 @@ import './Login.css';
 function Login() {
   const navigate = useNavigate();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    // during successful submit, navigate to the cart
-    event.preventDefault();
-    navigate('/cart');
-  }
+  const handleSubmit = async () => {
+    // Validate login credentials here
+
+    // If login is successful:
+    localStorage.setItem('isLoggedIn', 'true');
+
+    navigate('/restaurants/1/menu');
+  };
 
   return (
     <main className="login-page container-fluid">
