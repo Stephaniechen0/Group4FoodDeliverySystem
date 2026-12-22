@@ -1,0 +1,36 @@
+.home-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.home-brand {
+  justify-self: start;
+  font-weight: 700;
+  text-decoration: none;
+  color: inherit;
+}
+
+.home-title {
+  margin: 0;
+  font-size: 1.75rem;
+  text-align: center;
+}
+
+.home-login {
+  justify-self: end;
+}
+
+.home-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.restaurant-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+}
