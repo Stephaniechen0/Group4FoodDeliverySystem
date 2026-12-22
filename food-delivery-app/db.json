@@ -1,0 +1,16 @@
+{
+    "restaurants": [
+        { "id": 1, "name": "Sunny Side Kitchen", "cuisine": "Breakfast", "rating": 4.5 },
+        { "id": 2, "name": "The Little Oven", "cuisine": "Pizza", "rating": 4 },
+        { "id": 3, "name": "Golden Wok", "cuisine": "Chinese", "rating": 3.5 },
+        { "id": 4, "name": "Taco Corner", "cuisine": "Mexican", "rating": 5 },
+        { "id": 5, "name": "Bella Napoli", "cuisine": "Italian", "rating": 4.5 },
+        { "id": 6, "name": "Spice Route", "cuisine": "Indian", "rating": 4 },
+        { "id": 7, "name": "Sakura Sushi", "cuisine": "Japanese", "rating": 4.5 },
+        { "id": 8, "name": "Burger Barn", "cuisine": "American", "rating": 3.5 },
+        { "id": 9, "name": "Olive & Vine", "cuisine": "Mediterranean", "rating": 4 },
+        { "id": 10, "name": "Pho Real", "cuisine": "Vietnamese", "rating": 4 },
+        { "id": 11, "name": "Smokehouse BBQ", "cuisine": "BBQ", "rating": 3 },
+        { "id": 12, "name": "Green Bowl", "cuisine": "Healthy", "rating": 2.5 }
+    ]
+}

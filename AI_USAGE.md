@@ -12,3 +12,7 @@
 ## Prompt: Restaurants page
 
 > Add a Restaurants page, with sort and filter options. It should be a component in components/ and a route in App.tsx. It should list all restaurants and give options to search, sort by rating, and filter by cuisine.
+
+## Prompt: Add placeholder restaurants data
+
+> Populate db.json with a list of restaurants. They should each have an id, a name, a cuisine type, and a rating out of five.
