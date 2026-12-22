@@ -22,7 +22,7 @@
   "dishes": [
     {
       "id": "1",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Margherita Pizza",
       "category": "Main",
       "price": 12,
@@ -30,7 +30,7 @@
     },
     {
       "id": "2",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Pepperoni Pizza",
       "category": "Main",
       "price": 15,
@@ -38,7 +38,7 @@
     },
     {
       "id": "3",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Pasta Alfredo",
       "category": "Main",
       "price": 14,
@@ -46,7 +46,7 @@
     },
     {
       "id": "4",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Ice Cream",
       "category": "Dessert",
       "price": 6,
@@ -54,7 +54,7 @@
     },
     {
       "id": "5",
-      "restaurantId": 2,
+      "restaurantId": "2",
       "name": "Paneer Tikka",
       "category": "Starter",
       "price": 10,
@@ -62,7 +62,7 @@
     },
     {
       "id": "6",
-      "restaurantId": 2,
+      "restaurantId": "2",
       "name": "Chicken Biryani",
       "category": "Main",
       "price": 16,
@@ -70,7 +70,7 @@
     },
     {
       "id": "7",
-      "restaurantId": 2,
+      "restaurantId": "2",
       "name": "Dal Makhani",
       "category": "Main",
       "price": 11,
@@ -78,7 +78,7 @@
     },
     {
       "id": "8",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "Classic Cheeseburger",
       "category": "Main",
       "price": 13,
@@ -86,7 +86,7 @@
     },
     {
       "id": "9",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "Veggie Burger",
       "category": "Main",
       "price": 11,
@@ -94,7 +94,7 @@
     },
     {
       "id": "10",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "French Fries",
       "category": "Side",
       "price": 5,
@@ -102,7 +102,7 @@
     },
     {
       "id": "11",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "Milkshake",
       "category": "Drink",
       "price": 3.5,
@@ -112,7 +112,7 @@
   "cartItems": [
     {
       "dishId": "1",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "restaurantName": "Italian Corner",
       "name": "Margherita Pizza",
       "price": 12,
