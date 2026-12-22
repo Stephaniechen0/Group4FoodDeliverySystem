@@ -4,10 +4,10 @@ import './Home.css';
 
 // Placeholder data until fetching is set up.
 const restaurants: RestaurantData[] = [
-  { id: 1, name: 'Sunny Side Kitchen', cuisine: 'Breakfast' },
-  { id: 2, name: 'The Little Oven', cuisine: 'Pizza' },
-  { id: 3, name: 'Golden Wok', cuisine: 'Chinese' },
-  { id: 4, name: 'Taco Corner', cuisine: 'Mexican' },
+  { id: 1, name: 'Sunny Side Kitchen', cuisine: 'Breakfast', rating: 4.5 },
+  { id: 2, name: 'The Little Oven', cuisine: 'Pizza', rating: 4 },
+  { id: 3, name: 'Golden Wok', cuisine: 'Chinese', rating: 3.5 },
+  { id: 4, name: 'Taco Corner', cuisine: 'Mexican', rating: 5 },
 ];
 
 function Home() {

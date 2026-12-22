@@ -15,3 +15,24 @@
   margin: 0;
   color: #666;
 }
+
+.restaurant-rating {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.restaurant-rating .star {
+  font-size: 1.1rem;
+  line-height: 1;
+  background: linear-gradient(90deg, #f5a623 var(--fill), #ddd var(--fill));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.restaurant-rating .rating-value {
+  margin-left: 0.4rem;
+  font-size: 0.9rem;
+  color: #666;
+}
