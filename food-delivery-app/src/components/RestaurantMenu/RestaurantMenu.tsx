@@ -1,45 +1,96 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import './RestaurantMenu.css';
+
+interface Restaurant {
+  id: string;
+  name: string;
+  cuisine: string;
+  description: string;
+}
 
 interface Dish {
   id: number;
+  restaurantId: number;
   name: string;
   category: string;
   price: number;
   isVeg: boolean;
 }
 
-// Temporary static data — replace with API later
-const MOCK_DISHES: Dish[] = [
-  { id: 1, name: 'Margherita Pizza', category: 'Pizza', price: 12, isVeg: true },
-  { id: 2, name: 'Pepperoni Pizza', category: 'Pizza', price: 15, isVeg: false },
-  { id: 3, name: 'Caesar Salad', category: 'Salad', price: 8, isVeg: true },
-  { id: 4, name: 'Chicken Wings', category: 'Starters', price: 10, isVeg: false },
-];
-
-const CATEGORIES = ['All', 'Pizza', 'Salad', 'Starters'];
-
 function RestaurantMenu() {
+  const { id } = useParams();
+
+  const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
+  const [dishes, setDishes] = useState<Dish[]>([]);
   const [category, setCategory] = useState('All');
   const [maxPrice, setMaxPrice] = useState(20);
   const [vegOnly, setVegOnly] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
-  const filteredDishes = MOCK_DISHES.filter((dish) => {
+  useEffect(() => {
+    const fetchRestaurantData = async () => {
+      try {
+        setLoading(true);
+        setError('');
+
+        const [restaurantResponse, dishesResponse] = await Promise.all([
+          fetch(`http://localhost:3001/restaurants/${id}`),
+          fetch(`http://localhost:3001/dishes?restaurantId=${id}`)
+        ]);
+
+        if (!restaurantResponse.ok || !dishesResponse.ok) {
+          throw new Error('Failed to fetch restaurant data');
+        }
+
+        const restaurantData: Restaurant = await restaurantResponse.json();
+        const dishesData: Dish[] = await dishesResponse.json();
+
+        setRestaurant(restaurantData);
+        setDishes(dishesData);
+
+      } catch (error) {
+        setError('Unable to load restaurant information.');
+        console.error('Error fetching restaurant data:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchRestaurantData();
+  }, [id]);
+
+  const categories = ['All', 'Main', 'Starter', 'Dessert', 'Side', 'Drink'];
+
+  const filteredDishes = dishes.filter((dish) => {
     if (category !== 'All' && dish.category !== category) return false;
     if (dish.price > maxPrice) return false;
     if (vegOnly && !dish.isVeg) return false;
     return true;
   });
 
+  if (loading) {
+    return <p>Loading dishes...</p>;
+  }
+
+  if (error) {
+    return <p className="no-results">{error}</p>;
+  }
+
   return (
     <div className="restaurant-menu">
-      <h1>Restaurant Menu</h1>
+      <h1>{restaurant?.name}</h1>
+      <p>{restaurant?.description}</p>
 
       <div className="menu-filters">
         <label>
           Category:
-          <select value={category} onChange={(e) => setCategory(e.target.value)}>
-            {CATEGORIES.map((c) => (
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+          >
+            {categories.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>
@@ -76,15 +127,21 @@ function RestaurantMenu() {
                 {dish.category} · ${dish.price} · {dish.isVeg ? 'Veg' : 'Non-Veg'}
               </span>
             </div>
-            <a href={`/dishes/${dish.id}`} className="view-details-link">
+
+            <Link
+              to={`/dishes/${dish.id}`}
+              className="view-details-link"
+            >
               View Details
-            </a>
+            </Link>
           </li>
         ))}
       </ul>
 
       {filteredDishes.length === 0 && (
-        <p className="no-results">No dishes match the selected filters.</p>
+        <p className="no-results">
+          No dishes match the selected filters.
+        </p>
       )}
     </div>
   );

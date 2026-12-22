@@ -1,0 +1,133 @@
+{
+  "restaurants": [
+    {
+      "id": "1",
+      "name": "Italian Corner",
+      "cuisine": "Italian",
+      "description": "Authentic Italian food and fresh ingredients."
+    },
+    {
+      "id": "2",
+      "name": "Spice Garden",
+      "cuisine": "Indian",
+      "description": "Traditional Indian dishes and spices."
+    },
+    {
+      "id": "3",
+      "name": "Burger House",
+      "cuisine": "American",
+      "description": "Burgers, sides, and classic comfort food."
+    }
+  ],
+  "dishes": [
+    {
+      "id": "1",
+      "restaurantId": 1,
+      "name": "Margherita Pizza",
+      "category": "Main",
+      "price": 12,
+      "isVeg": true
+    },
+    {
+      "id": "2",
+      "restaurantId": 1,
+      "name": "Pepperoni Pizza",
+      "category": "Main",
+      "price": 15,
+      "isVeg": false
+    },
+    {
+      "id": "3",
+      "restaurantId": 1,
+      "name": "Pasta Alfredo",
+      "category": "Main",
+      "price": 14,
+      "isVeg": true
+    },
+    {
+      "id": "4",
+      "restaurantId": 1,
+      "name": "Ice Cream",
+      "category": "Dessert",
+      "price": 6,
+      "isVeg": false
+    },
+    {
+      "id": "5",
+      "restaurantId": 2,
+      "name": "Paneer Tikka",
+      "category": "Starter",
+      "price": 10,
+      "isVeg": true
+    },
+    {
+      "id": "6",
+      "restaurantId": 2,
+      "name": "Chicken Biryani",
+      "category": "Main",
+      "price": 16,
+      "isVeg": false
+    },
+    {
+      "id": "7",
+      "restaurantId": 2,
+      "name": "Dal Makhani",
+      "category": "Main",
+      "price": 11,
+      "isVeg": true
+    },
+    {
+      "id": "8",
+      "restaurantId": 3,
+      "name": "Classic Cheeseburger",
+      "category": "Main",
+      "price": 13,
+      "isVeg": false
+    },
+    {
+      "id": "9",
+      "restaurantId": 3,
+      "name": "Veggie Burger",
+      "category": "Main",
+      "price": 11,
+      "isVeg": true
+    },
+    {
+      "id": "10",
+      "restaurantId": 3,
+      "name": "French Fries",
+      "category": "Side",
+      "price": 5,
+      "isVeg": true
+    },
+    {
+      "id": "11",
+      "restaurantId": 3,
+      "name": "Milkshake",
+      "category": "Drink",
+      "price": 3.5,
+      "isVeg": true
+    }
+  ],
+  "cartItems": [
+    {
+      "dishId": "1",
+      "restaurantId": 1,
+      "restaurantName": "Italian Corner",
+      "name": "Margherita Pizza",
+      "price": 12,
+      "quantity": 3,
+      "id": "v_qmRbK6Ngg"
+    },
+    {
+      "dishId": "5",
+      "restaurantId": 2,
+      "restaurantName": "Spice Garden",
+      "name": "Paneer Tikka",
+      "price": 10,
+      "quantity": 2,
+      "id": "HOrgUeERv7o"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
