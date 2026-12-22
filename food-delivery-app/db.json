@@ -1,40 +1,115 @@
 {
   "restaurants": [
     {
-      "id": "15",
-      "name": "Italian Corner",
-      "cuisine": "Italian",
-      "description": "Authentic Italian food and fresh ingredients."
+      "id": "1",
+      "name": "Sunny Side Kitchen",
+      "cuisine": "Breakfast",
+      "description": "Hearty breakfast classics served all day.",
+      "rating": 4.5
     },
     {
-      "id": "14",
-      "name": "Spice Garden",
+      "id": "2",
+      "name": "The Little Oven",
+      "cuisine": "Pizza",
+      "description": "Wood-fired pizzas made fresh to order.",
+      "rating": 4
+    },
+    {
+      "id": "3",
+      "name": "Golden Wok",
+      "cuisine": "Chinese",
+      "description": "Chinese favorites cooked in a blazing hot wok.",
+      "rating": 3.5
+    },
+    {
+      "id": "4",
+      "name": "Taco Corner",
+      "cuisine": "Mexican",
+      "description": "Street-style tacos and Mexican staples.",
+      "rating": 5
+    },
+    {
+      "id": "5",
+      "name": "Bella Napoli",
+      "cuisine": "Italian",
+      "description": "Neapolitan-style Italian dishes and fresh pasta.",
+      "rating": 4.5
+    },
+    {
+      "id": "6",
+      "name": "Spice Route",
       "cuisine": "Indian",
-      "description": "Traditional Indian dishes and spices."
+      "description": "Flavorful Indian curries and tandoori specialties.",
+      "rating": 4
+    },
+    {
+      "id": "7",
+      "name": "Sakura Sushi",
+      "cuisine": "Japanese",
+      "description": "Fresh sushi, sashimi, and Japanese favorites.",
+      "rating": 4.5
+    },
+    {
+      "id": "8",
+      "name": "Burger Barn",
+      "cuisine": "American",
+      "description": "Juicy burgers, fries, and milkshakes.",
+      "rating": 3.5
+    },
+    {
+      "id": "9",
+      "name": "Olive & Vine",
+      "cuisine": "Mediterranean",
+      "description": "Mediterranean dishes with olive oil, herbs, and fresh produce.",
+      "rating": 4
+    },
+    {
+      "id": "10",
+      "name": "Pho Real",
+      "cuisine": "Vietnamese",
+      "description": "Authentic Vietnamese pho and noodle dishes.",
+      "rating": 4
+    },
+    {
+      "id": "11",
+      "name": "Smokehouse BBQ",
+      "cuisine": "BBQ",
+      "description": "Slow-smoked meats and classic barbecue sides.",
+      "rating": 3
+    },
+    {
+      "id": "12",
+      "name": "Green Bowl",
+      "cuisine": "Healthy",
+      "description": "Healthy, fresh bowls packed with nutritious ingredients.",
+      "rating": 2.5
     },
     {
       "id": "13",
       "name": "Burger House",
       "cuisine": "American",
-      "description": "Burgers, sides, and classic comfort food."
+      "description": "Burgers, sides, and classic comfort food.",
+      "rating": 4
     },
-    { "id": 1, "name": "Sunny Side Kitchen", "cuisine": "Breakfast", "rating": 4.5 },
-    { "id": 2, "name": "The Little Oven", "cuisine": "Pizza", "rating": 4 },
-    { "id": 3, "name": "Golden Wok", "cuisine": "Chinese", "rating": 3.5 },
-    { "id": 4, "name": "Taco Corner", "cuisine": "Mexican", "rating": 5 },
-    { "id": 5, "name": "Bella Napoli", "cuisine": "Italian", "rating": 4.5 },
-    { "id": 6, "name": "Spice Route", "cuisine": "Indian", "rating": 4 },
-    { "id": 7, "name": "Sakura Sushi", "cuisine": "Japanese", "rating": 4.5 },
-    { "id": 8, "name": "Burger Barn", "cuisine": "American", "rating": 3.5 },
-    { "id": 9, "name": "Olive & Vine", "cuisine": "Mediterranean", "rating": 4 },
-    { "id": 10, "name": "Pho Real", "cuisine": "Vietnamese", "rating": 4 },
-    { "id": 11, "name": "Smokehouse BBQ", "cuisine": "BBQ", "rating": 3 },
-    { "id": 12, "name": "Green Bowl", "cuisine": "Healthy", "rating": 2.5 }
+    {
+      "id": "14",
+      "name": "Spice Garden",
+      "cuisine": "Indian",
+      "description": "Traditional Indian dishes and spices.",
+      "rating": 4.5
+    },
+    {
+      "id": "15",
+      "name": "Italian Corner",
+      "cuisine": "Italian",
+      "description": "Authentic Italian food and fresh ingredients.",
+      "rating": 4
+    }
   ],
   "dishes": [
     {
       "id": "1",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Margherita Pizza",
       "category": "Main",
       "price": 12,
@@ -42,7 +117,7 @@
     },
     {
       "id": "2",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Pepperoni Pizza",
       "category": "Main",
       "price": 15,
@@ -50,7 +125,7 @@
     },
     {
       "id": "3",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Pasta Alfredo",
       "category": "Main",
       "price": 14,
@@ -58,7 +133,7 @@
     },
     {
       "id": "4",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "name": "Ice Cream",
       "category": "Dessert",
       "price": 6,
@@ -66,7 +141,7 @@
     },
     {
       "id": "5",
-      "restaurantId": 2,
+      "restaurantId": "2",
       "name": "Paneer Tikka",
       "category": "Starter",
       "price": 10,
@@ -74,7 +149,7 @@
     },
     {
       "id": "6",
-      "restaurantId": 2,
+      "restaurantId": "2",
       "name": "Chicken Biryani",
       "category": "Main",
       "price": 16,
@@ -82,7 +157,7 @@
     },
     {
       "id": "7",
-      "restaurantId": 2,
+      "restaurantId": "2",
       "name": "Dal Makhani",
       "category": "Main",
       "price": 11,
@@ -90,7 +165,7 @@
     },
     {
       "id": "8",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "Classic Cheeseburger",
       "category": "Main",
       "price": 13,
@@ -98,7 +173,7 @@
     },
     {
       "id": "9",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "Veggie Burger",
       "category": "Main",
       "price": 11,
@@ -106,7 +181,7 @@
     },
     {
       "id": "10",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "French Fries",
       "category": "Side",
       "price": 5,
@@ -114,7 +189,7 @@
     },
     {
       "id": "11",
-      "restaurantId": 3,
+      "restaurantId": "3",
       "name": "Milkshake",
       "category": "Drink",
       "price": 3.5,
@@ -124,7 +199,7 @@
   "cartItems": [
     {
       "dishId": "1",
-      "restaurantId": 1,
+      "restaurantId": "1",
       "restaurantName": "Italian Corner",
       "name": "Margherita Pizza",
       "price": 12,
@@ -133,7 +208,7 @@
     },
     {
       "dishId": "5",
-      "restaurantId": 2,
+      "restaurantId": "2",
       "restaurantName": "Spice Garden",
       "name": "Paneer Tikka",
       "price": 10,
