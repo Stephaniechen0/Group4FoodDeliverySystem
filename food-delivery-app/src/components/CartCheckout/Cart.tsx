@@ -1,64 +1,26 @@
-
+import { useState, useEffect } from 'react';
 import './CartCheckout.css';
 
-interface CartProps {
-  onCheckout: () => void;
-}
-
-export interface CartItem {
+interface CartItem {
   id: string;
+  dishId: string;
+  restaurantId: string;
+  restaurantName: string;
   name: string;
   description: string;
   quantity: number;
   price: number;
 }
 
-export interface CartRestaurant {
+interface CartRestaurant {
   id: string;
   name: string;
-  deliveryTime: string;
   items: CartItem[];
 }
 
-// An empty array displays the empty-cart message.
-// export const cartRestaurants: CartRestaurant[] = [];
-export const cartRestaurants: CartRestaurant[] = [
-  {
-    id: 'sunny-side',
-    name: 'Sunny Side Kitchen',
-    deliveryTime: '20–30 min',
-    items: [
-      {
-        id: 'avocado-toast',
-        name: 'Avocado Toast',
-        description: 'Fresh avocado on toasted sourdough',
-        quantity: 1,
-        price: 12.50,
-      },
-      {
-        id: 'berry-bowl',
-        name: 'Berry Bowl',
-        description: 'Fresh berries with granola and yogurt',
-        quantity: 2,
-        price: 9.25,
-      },
-    ],
-  },
-  {
-    id: 'little-oven',
-    name: 'Little Oven',
-    deliveryTime: '30–40 min',
-    items: [
-      {
-        id: 'margherita',
-        name: 'Margherita Pizza',
-        description: 'Tomato, mozzarella, and fresh basil',
-        quantity: 1,
-        price: 16.75,
-      },
-    ],
-  },
-];
+interface CartProps {
+  onCheckout: () => void;
+}
 
 export function formatCurrency(amount: number): string {
   return `$${amount.toFixed(2)}`;
@@ -77,22 +39,93 @@ export function getCartTotal(restaurants: CartRestaurant[]): number {
 }
 
 function Cart({ onCheckout }: CartProps) {
-  const itemCount = cartRestaurants.reduce(
-    (total, restaurant) =>
-      total +
-      restaurant.items.reduce(
-        (count, item) => count + item.quantity,
-        0
-      ),
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const fetchCart = async () => {
+    try {
+      setError('');
+
+      const response = await fetch('http://localhost:3001/cartItems');
+
+      if (!response.ok) {
+        throw new Error('Failed to fetch cart');
+      }
+
+      const data: CartItem[] = await response.json();
+      setCartItems(data);
+
+    } catch (error) {
+      setError('Unable to load your cart.');
+      console.error('Error fetching cart:', error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchCart();
+  }, []);
+
+  const handleRemoveItem = async (itemId: string) => {
+    try {
+      const response = await fetch(
+        `http://localhost:3001/cartItems/${itemId}`,
+        {
+          method: 'DELETE'
+        }
+      );
+
+      if (!response.ok) {
+        throw new Error('Failed to remove item');
+      }
+
+      setCartItems((previousItems) =>
+        previousItems.filter((item) => item.id !== itemId)
+      );
+
+    } catch (error) {
+      setError('Unable to remove item from cart.');
+      console.error('Error removing item:', error);
+    }
+  };
+
+  const cartRestaurants: CartRestaurant[] = Object.values(
+    cartItems.reduce((groups, item) => {
+      if (!groups[item.restaurantId]) {
+        groups[item.restaurantId] = {
+          id: item.restaurantId,
+          name: item.restaurantName,
+          items: []
+        };
+      }
+
+      groups[item.restaurantId].items.push(item);
+
+      return groups;
+    }, {} as Record<string, CartRestaurant>)
+  );
+
+  const itemCount = cartItems.reduce(
+    (count, item) => count + item.quantity,
     0
   );
 
   const subtotal = getCartTotal(cartRestaurants);
-  const tax = subtotal * 0.15;
+  const tax = subtotal * 0.09;
   const deliveryFee = itemCount > 0 ? 2.99 : 0;
   const total = subtotal + tax + deliveryFee;
 
   const isCartEmpty = itemCount === 0;
+
+  if (loading) {
+    return <p>Loading cart...</p>;
+  }
+
+  if (error && cartItems.length === 0) {
+    return <p className="no-results">{error}</p>;
+  }
 
   return (
     <main className="cart-page container py-5">
@@ -106,7 +139,6 @@ function Cart({ onCheckout }: CartProps) {
       </div>
 
       <div className="row g-4 align-items-start">
-        {/* LEFT SIDE */}
         <section className="col-lg-8">
           {isCartEmpty ? (
             <div className="empty-cart text-center p-5 border rounded">
@@ -130,10 +162,6 @@ function Cart({ onCheckout }: CartProps) {
                       {restaurant.name}
                     </h4>
 
-                    <p className="text-muted">
-                      Delivery time: {restaurant.deliveryTime}
-                    </p>
-
                     {restaurant.items.map((item) => (
                       <div
                         className="cart-item d-flex justify-content-between align-items-center border-bottom py-3"
@@ -141,16 +169,31 @@ function Cart({ onCheckout }: CartProps) {
                       >
                         <div>
                           <h6 className="mb-1">{item.name}</h6>
+
                           <p className="text-muted mb-0">
                             {item.description}
                           </p>
+
                           <p className="text-muted mb-0">
                             Quantity: {item.quantity}
                           </p>
+
+                          <p className="mb-0">
+                            {formatCurrency(item.price)} each
+                          </p>
                         </div>
 
-                        <div className="fw-semibold">
-                          {formatCurrency(item.price * item.quantity)}
+                        <div className="text-end">
+                          <p className="fw-semibold">
+                            {formatCurrency(item.price * item.quantity)}
+                          </p>
+
+                          <button
+                            className="btn btn-outline-danger btn-sm"
+                            onClick={() => handleRemoveItem(item.id)}
+                          >
+                            Remove
+                          </button>
                         </div>
                       </div>
                     ))}
@@ -161,7 +204,6 @@ function Cart({ onCheckout }: CartProps) {
           )}
         </section>
 
-        {/* RIGHT SIDE: ALWAYS VISIBLE */}
         <aside className="col-lg-4">
           <div className="order-summary card">
             <div className="card-body">

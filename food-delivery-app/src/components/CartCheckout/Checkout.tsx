@@ -1,12 +1,25 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { FormEvent } from 'react';
-import {
-  cartRestaurants,
-  formatCurrency,
-  getCartTotal
-} from './Cart';
+import { formatCurrency, getCartTotal } from './Cart';
 
 import './CartCheckout.css';
+
+interface CartItem {
+  id: string;
+  dishId: string;
+  restaurantId: string;
+  restaurantName: string;
+  name: string;
+  description: string;
+  quantity: number;
+  price: number;
+}
+
+interface CartRestaurant {
+  id: string;
+  name: string;
+  items: CartItem[];
+}
 
 interface CheckoutProps {
   onBack: () => void;
@@ -68,37 +81,75 @@ function isCardExpired(month: number, twoDigitYear: number): boolean {
 }
 
 function Checkout({ onBack }: CheckoutProps) {
-  const itemCount = cartRestaurants.reduce(
-    (total, restaurant) =>
-      total +
-      restaurant.items.reduce(
-        (count, item) => count + item.quantity,
-        0
-      ),
+  const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  const [paymentMessage, setPaymentMessage] = useState('');
+  const [paymentError, setPaymentError] = useState('');
+
+  // Fetch cart items from JSON Server
+  useEffect(() => {
+    const fetchCart = async () => {
+      try {
+        const response = await fetch('http://localhost:3001/cartItems');
+
+        if (!response.ok) {
+          throw new Error('Failed to fetch cart');
+        }
+
+        const data: CartItem[] = await response.json();
+        setCartItems(data);
+      } catch (error) {
+        console.error('Error fetching cart:', error);
+      }
+    };
+
+    fetchCart();
+  }, []);
+
+  // Group cart items by restaurant
+  const cartRestaurants: CartRestaurant[] = Object.values(
+    cartItems.reduce((groups, item) => {
+      if (!groups[item.restaurantId]) {
+        groups[item.restaurantId] = {
+          id: item.restaurantId,
+          name: item.restaurantName,
+          items: []
+        };
+      }
+
+      groups[item.restaurantId].items.push(item);
+
+      return groups;
+    }, {} as Record<string, CartRestaurant>)
+  );
+
+  const itemCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
     0
   );
 
   const subtotal = getCartTotal(cartRestaurants);
-  const tax = subtotal * 0.15;
+  const tax = subtotal * 0.09;
   const deliveryFee = itemCount > 0 ? 2.99 : 0;
   const total = subtotal + tax + deliveryFee;
-  const [paymentMessage, setPaymentMessage] = useState('');
-  const [paymentError, setPaymentError] = useState('');
 
-  // on successful payment
+  // Handle payment submission
   function handlePayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPaymentError('');
     setPaymentMessage('');
 
     const error = validatePaymentDetails(new FormData(event.currentTarget));
+
     if (error) {
       setPaymentError(error);
       return;
     }
 
     event.currentTarget.reset();
-    setPaymentMessage('Payment successful in demo mode. No charge was made.');
+
+    setPaymentMessage(
+      'Payment successful in demo mode. No charge was made.'
+    );
   }
 
   return (
@@ -108,31 +159,52 @@ function Checkout({ onBack }: CheckoutProps) {
           <span className="cart-brand-mark" aria-hidden="true">:)</span>
           Food Delivery Service
         </a>
+
         <span className="cart-header-label">CHECKOUT</span>
       </header>
 
       <div className="container checkout-page">
-        <button className="btn btn-link checkout-back p-0" onClick={onBack} type="button">
+        <button
+          className="btn btn-link checkout-back p-0"
+          onClick={onBack}
+          type="button"
+        >
           ← Back to cart
         </button>
+
         <h1 className="cart-title-row h2 mb-2">Checkout</h1>
 
         <section className="checkout-card">
           <h2>Order details</h2>
-          {cartRestaurants.map((restaurant) => (
-            <div className="checkout-restaurant" key={restaurant.id}>
-              <strong>{restaurant.name}</strong>
-              {restaurant.items.map((item) => (
-                <div className="d-flex justify-content-between gap-3" key={item.id}>
-                  <span>{item.quantity} × {item.name}</span>
-                  <span>{formatCurrency(item.price * item.quantity)}</span>
-                </div>
-              ))}
-            </div>
-          ))}
+
+          {cartRestaurants.length === 0 ? (
+            <p>Your cart is empty.</p>
+          ) : (
+            cartRestaurants.map((restaurant) => (
+              <div className="checkout-restaurant" key={restaurant.id}>
+                <strong>{restaurant.name}</strong>
+
+                {restaurant.items.map((item) => (
+                  <div
+                    className="d-flex justify-content-between gap-3"
+                    key={item.id}
+                  >
+                    <span>
+                      {item.quantity} × {item.name}
+                    </span>
+
+                    <span>
+                      {formatCurrency(item.price * item.quantity)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            ))
+          )}
+
           <div className="checkout-total">
             <span>Subtotal</span>
-            <span>{formatCurrency(getCartTotal(cartRestaurants))}</span>
+            <span>{formatCurrency(subtotal)}</span>
           </div>
 
           <div className="d-flex justify-content-between gap-3">
@@ -149,9 +221,7 @@ function Checkout({ onBack }: CheckoutProps) {
 
           <div className="d-flex justify-content-between mb-4">
             <h5 className="fw-bold">Total</h5>
-            <h5 className="fw-bold">
-              {formatCurrency(total)}
-            </h5>
+            <h5 className="fw-bold">{formatCurrency(total)}</h5>
           </div>
         </section>
 
@@ -162,7 +232,10 @@ function Checkout({ onBack }: CheckoutProps) {
 
           <form onSubmit={handlePayment} noValidate>
             <div className="mb-3">
-              <label className="form-label" htmlFor="cardholder">Name on card</label>
+              <label className="form-label" htmlFor="cardholder">
+                Name on card
+              </label>
+
               <input
                 className="form-control"
                 id="cardholder"
@@ -175,7 +248,10 @@ function Checkout({ onBack }: CheckoutProps) {
             </div>
 
             <div className="mb-3">
-              <label className="form-label" htmlFor="cardNumber">Card number</label>
+              <label className="form-label" htmlFor="cardNumber">
+                Card number
+              </label>
+
               <input
                 className="form-control"
                 id="cardNumber"
@@ -189,6 +265,7 @@ function Checkout({ onBack }: CheckoutProps) {
                 aria-describedby="card-number-hint"
                 required
               />
+
               <div className="form-text" id="card-number-hint">
                 Use a 13–19 digit number. Spaces are optional.
               </div>
@@ -196,7 +273,10 @@ function Checkout({ onBack }: CheckoutProps) {
 
             <div className="row g-3">
               <div className="col-sm-6">
-                <label className="form-label" htmlFor="expiry">Expiration date</label>
+                <label className="form-label" htmlFor="expiry">
+                  Expiration date
+                </label>
+
                 <input
                   className="form-control"
                   id="expiry"
@@ -204,16 +284,20 @@ function Checkout({ onBack }: CheckoutProps) {
                   type="text"
                   inputMode="numeric"
                   autoComplete="cc-exp"
+                  placeholder="MM/YY"
                   maxLength={5}
                   pattern="(0[1-9]|1[0-2])/[0-9]{2}"
                   required
                 />
-                <div className="form-text" id="card-number-hint">
-                  MM/YY
-                </div>
+
+                <div className="form-text">MM/YY</div>
               </div>
+
               <div className="col-sm-6">
-                <label className="form-label" htmlFor="securityCode">Security code</label>
+                <label className="form-label" htmlFor="securityCode">
+                  Security code
+                </label>
+
                 <input
                   className="form-control"
                   id="securityCode"
@@ -225,9 +309,8 @@ function Checkout({ onBack }: CheckoutProps) {
                   pattern="[0-9]{3,4}"
                   required
                 />
-                <div className="form-text" id="card-number-hint">
-                  3 or 4 digits.
-                </div>
+
+                <div className="form-text">3 or 4 digits.</div>
               </div>
             </div>
 
@@ -236,17 +319,23 @@ function Checkout({ onBack }: CheckoutProps) {
                 {paymentError}
               </div>
             )}
+
             {paymentMessage && (
               <div className="alert alert-success mt-3 mb-0" role="status">
                 {paymentMessage}
               </div>
             )}
 
-            <button className="btn pay-now-button w-100" type="submit">
+            <button
+              className="btn pay-now-button w-100"
+              type="submit"
+              disabled={itemCount === 0}
+            >
               Pay Now · {formatCurrency(total)}
             </button>
+
             <p className="payment-demo-note">
-              Payment successful.
+              Demo mode: No actual payment will be processed.
             </p>
           </form>
         </section>
