@@ -1,5 +1,8 @@
-import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import './App.css';
+import { BrowserRouter, Routes, Route, Link, useNavigate } from 'react-router-dom';
 
+import RestaurantMenu from './components/RestaurantMenu/RestaurantMenu';
+import DishDetails from './components/DishDetails/DishDetails';
 import Login from './components/Login/Login';
 import Cart from './components/CartCheckout/Cart';
 import Checkout from './components/CartCheckout/Checkout';
@@ -10,6 +13,8 @@ function AppRoutes() {
 
   return (
     <Routes>
+      <Route path="/restaurants/:id/menu" element={<RestaurantMenu />} />
+      <Route path="/dishes/:id" element={<DishDetails />} />
       <Route path="/" element={<Login />} />
       <Route path="/cart" element={<Cart onCheckout={() => navigate('/checkout')} />}/>
       <Route path="/checkout" element={<Checkout onBack={() => navigate('/cart')} />}/>
@@ -20,7 +25,13 @@ function AppRoutes() {
 
 function App() {
   return (
-    <BrowserRouter><AppRoutes /></BrowserRouter>
+    <BrowserRouter>
+      <nav>
+        <Link to="/restaurants/1/menu">Restaurant Menu</Link> |{' '}
+        <Link to="/dishes/1">Dish Details</Link>
+      </nav>
+      <AppRoutes />
+    </BrowserRouter>
   );
 }
 
