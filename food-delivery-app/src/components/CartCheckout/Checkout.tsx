@@ -3,7 +3,7 @@ import type { FormEvent } from 'react';
 import {
   cartRestaurants,
   formatCurrency,
-  getCartTotal,
+  getCartTotal
 } from './Cart';
 
 import './CartCheckout.css';
@@ -68,9 +68,24 @@ function isCardExpired(month: number, twoDigitYear: number): boolean {
 }
 
 function Checkout({ onBack }: CheckoutProps) {
+  const itemCount = cartRestaurants.reduce(
+    (total, restaurant) =>
+      total +
+      restaurant.items.reduce(
+        (count, item) => count + item.quantity,
+        0
+      ),
+    0
+  );
+
+  const subtotal = getCartTotal(cartRestaurants);
+  const tax = subtotal * 0.15;
+  const deliveryFee = itemCount > 0 ? 2.99 : 0;
+  const total = subtotal + tax + deliveryFee;
   const [paymentMessage, setPaymentMessage] = useState('');
   const [paymentError, setPaymentError] = useState('');
 
+  // on successful payment
   function handlePayment(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setPaymentError('');
@@ -100,9 +115,7 @@ function Checkout({ onBack }: CheckoutProps) {
         <button className="btn btn-link checkout-back p-0" onClick={onBack} type="button">
           ← Back to cart
         </button>
-        <p className="cart-eyebrow">ONE LAST STEP</p>
         <h1 className="cart-title-row h2 mb-2">Checkout</h1>
-        <p className="cart-subtitle">Review your order before placing it.</p>
 
         <section className="checkout-card">
           <h2>Order details</h2>
@@ -121,18 +134,30 @@ function Checkout({ onBack }: CheckoutProps) {
             <span>Subtotal</span>
             <span>{formatCurrency(getCartTotal(cartRestaurants))}</span>
           </div>
-          <p className="checkout-note text-start">
-            Delivery fees and taxes will be calculated when checkout is connected to an ordering service.
-          </p>
+
+          <div className="d-flex justify-content-between gap-3">
+            <span>Delivery Fee</span>
+            <span>{formatCurrency(deliveryFee)}</span>
+          </div>
+
+          <div className="d-flex justify-content-between gap-3">
+            <span>Estimated Tax (9%)</span>
+            <span>{formatCurrency(tax)}</span>
+          </div>
+
+          <hr />
+
+          <div className="d-flex justify-content-between mb-4">
+            <h5 className="fw-bold">Total</h5>
+            <h5 className="fw-bold">
+              {formatCurrency(total)}
+            </h5>
+          </div>
         </section>
 
         <section className="checkout-card credit-card-section">
           <div className="payment-heading">
-            <div>
-              <h2>Credit card</h2>
-              <p>Enter your card details to complete this demo checkout.</p>
-            </div>
-            <span className="payment-card-icon" aria-hidden="true">▰</span>
+            <h2>Credit card</h2>
           </div>
 
           <form onSubmit={handlePayment} noValidate>
@@ -179,11 +204,13 @@ function Checkout({ onBack }: CheckoutProps) {
                   type="text"
                   inputMode="numeric"
                   autoComplete="cc-exp"
-                  placeholder="MM/YY"
                   maxLength={5}
                   pattern="(0[1-9]|1[0-2])/[0-9]{2}"
                   required
                 />
+                <div className="form-text" id="card-number-hint">
+                  MM/YY
+                </div>
               </div>
               <div className="col-sm-6">
                 <label className="form-label" htmlFor="securityCode">Security code</label>
@@ -194,11 +221,13 @@ function Checkout({ onBack }: CheckoutProps) {
                   type="password"
                   inputMode="numeric"
                   autoComplete="cc-csc"
-                  placeholder="3 or 4 digits"
                   maxLength={4}
                   pattern="[0-9]{3,4}"
                   required
                 />
+                <div className="form-text" id="card-number-hint">
+                  3 or 4 digits.
+                </div>
               </div>
             </div>
 
@@ -214,10 +243,10 @@ function Checkout({ onBack }: CheckoutProps) {
             )}
 
             <button className="btn pay-now-button w-100" type="submit">
-              Pay Now · {formatCurrency(getCartTotal(cartRestaurants))}
+              Pay Now · {formatCurrency(total)}
             </button>
             <p className="payment-demo-note">
-              Demo only: card details are validated locally and are not sent or charged.
+              Payment successful.
             </p>
           </form>
         </section>

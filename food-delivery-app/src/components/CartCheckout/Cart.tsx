@@ -20,7 +20,6 @@ export interface CartRestaurant {
   items: CartItem[];
 }
 
-// Keep this export because Checkout.tsx imports it.
 // An empty array displays the empty-cart message.
 // export const cartRestaurants: CartRestaurant[] = [];
 export const cartRestaurants: CartRestaurant[] = [
@@ -89,7 +88,7 @@ function Cart({ onCheckout }: CartProps) {
   );
 
   const subtotal = getCartTotal(cartRestaurants);
-  const tax = subtotal * 0.09;
+  const tax = subtotal * 0.15;
   const deliveryFee = itemCount > 0 ? 2.99 : 0;
   const total = subtotal + tax + deliveryFee;
 
