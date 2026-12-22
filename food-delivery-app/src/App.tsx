@@ -11,11 +11,8 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Login />} />
-
       <Route path="/cart" element={<Cart onCheckout={() => navigate('/checkout')} />}/>
-
       <Route path="/checkout" element={<Checkout onBack={() => navigate('/cart')} />}/>
-
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
@@ -23,9 +20,7 @@ function AppRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <BrowserRouter><AppRoutes /></BrowserRouter>
   );
 }
 
