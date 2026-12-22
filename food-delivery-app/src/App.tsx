@@ -28,7 +28,8 @@ function App() {
     <BrowserRouter>
       <nav>
         <Link to="/restaurants/1/menu">Restaurant Menu</Link> |{' '}
-        <Link to="/dishes/1">Dish Details</Link>
+        <Link to="/dishes/1">Dish Details</Link> |{' '}
+        <Link to="/cart">Cart</Link>
       </nav>
       <AppRoutes />
     </BrowserRouter>
