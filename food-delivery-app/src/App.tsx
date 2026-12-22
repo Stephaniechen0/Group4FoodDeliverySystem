@@ -11,11 +11,12 @@ import {
 
 import RestaurantMenu from "./components/RestaurantMenu/RestaurantMenu";
 import DishDetails from "./components/DishDetails/DishDetails";
-import Home from "./components/Home/Home";
-import Login from "./components/Login/Login";
-import Cart from "./components/CartCheckout/Cart";
-import Checkout from "./components/CartCheckout/Checkout";
-import NotFound from "./components/NotFound/NotFound";
+import Home from './components/Home/Home';
+import Restaurants from './components/Restaurants/Restaurants';
+import Login from './components/Login/Login';
+import Cart from './components/CartCheckout/Cart';
+import Checkout from './components/CartCheckout/Checkout';
+import NotFound from './components/NotFound/NotFound';
 
 function ProtectedRoutes() {
   const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
@@ -30,6 +31,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
+      <Route path="/restaurants" element={<Restaurants />} />
       <Route path="/login" element={<Login />} />
 
       <Route element={<ProtectedRoutes />}>

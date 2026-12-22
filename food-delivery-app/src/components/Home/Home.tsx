@@ -1,14 +1,7 @@
 import { Link } from 'react-router-dom';
-import Restaurant, { RestaurantData } from '../Restaurant/Restaurant';
+import Restaurant from '../Restaurant/Restaurant';
+import { restaurants } from '../../data/restaurants';
 import './Home.css';
-
-// Placeholder data until fetching is set up.
-const restaurants: RestaurantData[] = [
-  { id: 1, name: 'Sunny Side Kitchen', cuisine: 'Breakfast', rating: 4.5 },
-  { id: 2, name: 'The Little Oven', cuisine: 'Pizza', rating: 4 },
-  { id: 3, name: 'Golden Wok', cuisine: 'Chinese', rating: 3.5 },
-  { id: 4, name: 'Taco Corner', cuisine: 'Mexican', rating: 5 },
-];
 
 function Home() {
   return (
@@ -21,6 +14,7 @@ function Home() {
 
       <main className="home-main">
         <h2>Restaurants</h2>
+        <Link to="/restaurants">Browse all restaurants</Link>
         <ul className="restaurant-list">
           {restaurants.map((restaurant) => (
             <Restaurant key={restaurant.id} {...restaurant} />

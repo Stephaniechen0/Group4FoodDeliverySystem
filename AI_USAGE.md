@@ -7,3 +7,8 @@
 ## Prompt: Restaurant ratings
 
 > Add a rating to the resturaunt object and update the Resturaunt component to show it with stars. Then add this prompt to AI_USAGE.md
+
+
+## Prompt: Restaurants page
+
+> Add a Restaurants page, with sort and filter options. It should be a component in components/ and a route in App.tsx. It should list all restaurants and give options to search, sort by rating, and filter by cuisine.
