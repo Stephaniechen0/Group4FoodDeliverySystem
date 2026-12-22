@@ -1,43 +1,59 @@
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import Restaurant from '../Restaurant/Restaurant';
-import { restaurants } from '../../data/restaurants';
-import './Restaurants.css';
+import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import Restaurant from "../Restaurant/Restaurant";
+import { Restaurant as Res } from "../../types";
+import { getAllRestaurants } from "../../services/RestaurantService";
+import "./Restaurants.css";
 
-type SortOrder = 'none' | 'high' | 'low';
+type SortOrder = "none" | "high" | "low";
 
 function Restaurants() {
-  const [search, setSearch] = useState('');
-  const [cuisine, setCuisine] = useState('all');
-  const [sort, setSort] = useState<SortOrder>('none');
+  const [search, setSearch] = useState("");
+  const [cuisine, setCuisine] = useState("all");
+  const [sort, setSort] = useState<SortOrder>("none");
+
+  const [restaurants, setRestaurants] = useState<Res[]>([]);
+
+  useEffect(() => {
+    (async function () {
+      setRestaurants(await getAllRestaurants());
+    })();
+  }, []);
 
   const cuisines = useMemo(
     () => Array.from(new Set(restaurants.map((r) => r.cuisine))).sort(),
-    []
+    [restaurants],
   );
 
   const visible = useMemo(() => {
     const query = search.trim().toLowerCase();
     const result = restaurants.filter(
       (r) =>
-        (cuisine === 'all' || r.cuisine === cuisine) &&
-        (query === '' || r.name.toLowerCase().includes(query))
+        (cuisine === "all" || r.cuisine === cuisine) &&
+        (query === "" || r.name.toLowerCase().includes(query)),
     );
-    if (sort === 'high') result.sort((a, b) => b.rating - a.rating);
-    if (sort === 'low') result.sort((a, b) => a.rating - b.rating);
+    if (sort === "high") result.sort((a, b) => b.rating - a.rating);
+    if (sort === "low") result.sort((a, b) => a.rating - b.rating);
     return result;
-  }, [search, cuisine, sort]);
+  }, [restaurants, search, cuisine, sort]);
 
   return (
     <div className="restaurants-page">
       <header className="home-header">
-        <Link className="home-brand" to="/">Food Delivery App</Link>
+        <Link className="home-brand" to="/">
+          Food Delivery App
+        </Link>
         <h1 className="home-title">Restaurants</h1>
-        <Link className="btn btn-primary home-login" to="/login">Login</Link>
+        <Link className="btn btn-primary home-login" to="/login">
+          Login
+        </Link>
       </header>
 
       <main className="home-main">
-        <form className="restaurant-controls" onSubmit={(e) => e.preventDefault()}>
+        <form
+          className="restaurant-controls"
+          onSubmit={(e) => e.preventDefault()}
+        >
           <label>
             Search
             <input
@@ -49,16 +65,24 @@ function Restaurants() {
           </label>
           <label>
             Cuisine
-            <select value={cuisine} onChange={(e) => setCuisine(e.target.value)}>
+            <select
+              value={cuisine}
+              onChange={(e) => setCuisine(e.target.value)}
+            >
               <option value="all">All cuisines</option>
               {cuisines.map((c) => (
-                <option key={c} value={c}>{c}</option>
+                <option key={c} value={c}>
+                  {c}
+                </option>
               ))}
             </select>
           </label>
           <label>
             Sort by rating
-            <select value={sort} onChange={(e) => setSort(e.target.value as SortOrder)}>
+            <select
+              value={sort}
+              onChange={(e) => setSort(e.target.value as SortOrder)}
+            >
               <option value="none">Default</option>
               <option value="high">Highest first</option>
               <option value="low">Lowest first</option>
@@ -66,15 +90,14 @@ function Restaurants() {
           </label>
         </form>
 
-        {visible.length === 0 ? (
+        {visible.length === 0 ?
           <p>No restaurants match your filters.</p>
-        ) : (
-          <ul className="restaurant-list">
+        : <ul className="restaurant-list">
             {visible.map((restaurant) => (
               <Restaurant key={restaurant.id} {...restaurant} />
             ))}
           </ul>
-        )}
+        }
       </main>
     </div>
   );
