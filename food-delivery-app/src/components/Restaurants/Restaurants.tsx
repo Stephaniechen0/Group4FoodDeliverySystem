@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useState } from "react";
+import { use, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import Restaurant from "../Restaurant/Restaurant";
-import { Restaurant as Res } from "../../types";
 import { getAllRestaurants } from "../../services/RestaurantService";
 import "./Restaurants.css";
 
@@ -12,13 +11,7 @@ function Restaurants() {
   const [cuisine, setCuisine] = useState("all");
   const [sort, setSort] = useState<SortOrder>("none");
 
-  const [restaurants, setRestaurants] = useState<Res[]>([]);
-
-  useEffect(() => {
-    (async function () {
-      setRestaurants(await getAllRestaurants());
-    })();
-  }, []);
+  const restaurants = use(getAllRestaurants());
 
   const cuisines = useMemo(
     () => Array.from(new Set(restaurants.map((r) => r.cuisine))).sort(),

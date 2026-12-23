@@ -1,4 +1,4 @@
-export interface Restaurant {
+export interface RestaurantData {
     id: string;
     name: string;
     cuisine: string;

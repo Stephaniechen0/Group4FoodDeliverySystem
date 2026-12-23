@@ -1,12 +1,6 @@
 import { Link } from 'react-router-dom';
+import { RestaurantData } from '../../types';
 import './Restaurant.css';
-
-export interface RestaurantData {
-  id: number;
-  name: string;
-  cuisine: string;
-  rating: number; // 0 to 5, halves allowed
-}
 
 const MAX_STARS = 5;
 

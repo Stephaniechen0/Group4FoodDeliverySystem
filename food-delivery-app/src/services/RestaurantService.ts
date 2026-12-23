@@ -1,8 +1,9 @@
 import axios from "axios";
-import { Restaurant } from "../types";
+import { RestaurantData } from "../types";
+import { fetchData } from "./ServiceUtil";
 
 const API_URL = 'http://localhost:3001';
 
-export async function getAllRestaurants(): Promise<Restaurant[]> {
-    return (await axios.get<Restaurant[]>(`${API_URL}/restaurants`)).data;
+export async function getAllRestaurants(): Promise<RestaurantData[]> {
+    return await fetchData<RestaurantData[]>(`${API_URL}/restaurants`);
 }

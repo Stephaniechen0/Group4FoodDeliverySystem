@@ -1,19 +1,27 @@
 import { Link } from "react-router-dom";
 import Restaurant from "../Restaurant/Restaurant";
 import "./Home.css";
-import { useEffect, useState } from "react";
-import { Restaurant as Res } from "../../types";
+import { type ReactPromise, Suspense, use } from "react";
+import { RestaurantData } from "../../types";
 import { getAllRestaurants } from "../../services/RestaurantService";
+import ErrorBoundary from "../ErrorBoundary/ErrorBoundary";
+
+function HomeRestaurantList({
+  prom,
+}: {
+  prom: ReactPromise<RestaurantData[]>;
+}) {
+  const restaurants = use(prom);
+  return (
+    <ul className="restaurant-list">
+      {restaurants.map((restaurant) => (
+        <Restaurant key={restaurant.id} {...restaurant} />
+      ))}
+    </ul>
+  );
+}
 
 function Home() {
-  const [restaurants, setRestaurants] = useState<Res[]>([]);
-
-  useEffect(() => {
-    (async function () {
-      setRestaurants(await getAllRestaurants());
-    })();
-  }, []);
-
   return (
     <div className="home-page">
       <header className="cart-header">
@@ -33,14 +41,12 @@ function Home() {
 
       <main className="home-main">
         <h2>Restaurants</h2>
-        <Link className="home-browse-link" to="/restaurants">
-          Browse all restaurants
-        </Link>
-        <ul className="restaurant-list">
-          {restaurants.map((restaurant) => (
-            <Restaurant key={restaurant.id} {...restaurant} />
-          ))}
-        </ul>
+        <Link to="/restaurants">Browse all restaurants</Link>
+        <Suspense fallback={<p>Loading restaurants...</p>}>
+          <ErrorBoundary fallback={<p>Failed to load restaurants.</p>}>
+            <HomeRestaurantList prom={getAllRestaurants()} />
+          </ErrorBoundary>
+        </Suspense>
       </main>
     </div>
   );
