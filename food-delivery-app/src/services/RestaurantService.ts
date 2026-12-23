@@ -1,4 +1,3 @@
-import axios from "axios";
 import { RestaurantData } from "../types";
 import { fetchData } from "./ServiceUtil";
 
