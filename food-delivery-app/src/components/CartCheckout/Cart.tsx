@@ -39,20 +39,26 @@ export function getCartTotal(restaurants: CartRestaurant[]): number {
 }
 
 function Cart({ onCheckout }: CartProps) {
+  // creates empty cart
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  // starts at loading cart
   const [loading, setLoading] = useState(true);
+  // no error initially
   const [error, setError] = useState('');
 
   const fetchCart = async () => {
     try {
       setError('');
 
+      // fetch cart
       const response = await fetch('http://localhost:3001/cartItems');
 
+      // throw if failure
       if (!response.ok) {
         throw new Error('Failed to fetch cart');
       }
 
+      // replace current cart with JSON cart
       const data: CartItem[] = await response.json();
       setCartItems(data);
 
@@ -60,16 +66,19 @@ function Cart({ onCheckout }: CartProps) {
       setError('Unable to load your cart.');
       console.error('Error fetching cart:', error);
     } finally {
+      // no longer loads cart
       setLoading(false);
     }
   };
 
+  // useEffect performs side effects, fetch data from JSON once
   useEffect(() => {
     fetchCart();
   }, []);
 
   const handleRemoveItem = async (itemId: string) => {
     try {
+      // fetch cart to delete from json server cart
       const response = await fetch(
         `http://localhost:3001/cartItems/${itemId}`,
         {
@@ -77,10 +86,13 @@ function Cart({ onCheckout }: CartProps) {
         }
       );
 
+      // throws if error
       if (!response.ok) {
         throw new Error('Failed to remove item');
       }
 
+      // pass callback function that receives previous state
+      // remove any ids that match the deleted id
       setCartItems((previousItems) =>
         previousItems.filter((item) => item.id !== itemId)
       );
@@ -91,9 +103,14 @@ function Cart({ onCheckout }: CartProps) {
     }
   };
 
+  // stores grouped restaurant data, array of CartRestaurant objects
+  // object.values() converts object values into array
   const cartRestaurants: CartRestaurant[] = Object.values(
+    // reduce to iterate through array, accumulates
     cartItems.reduce((groups, item) => {
+      // check if restaurant exists in the group, don't add duplicates
       if (!groups[item.restaurantId]) {
+        // add new restaurant as group with id, name, items
         groups[item.restaurantId] = {
           id: item.restaurantId,
           name: item.restaurantName,
@@ -101,32 +118,41 @@ function Cart({ onCheckout }: CartProps) {
         };
       }
 
+      // push items to restaurant group if they have the restaurantId
       groups[item.restaurantId].items.push(item);
 
+      // returns the restaurant groups as accumulator for reduce
       return groups;
+    // start with empty object, put restaurants using IDs to organize
     }, {} as Record<string, CartRestaurant>)
   );
 
+  // counts items in cart + quantity, start at count = 0
   const itemCount = cartItems.reduce(
     (count, item) => count + item.quantity,
     0
   );
 
+  // calculate subtotals, tax, delivery fee, overall total
   const subtotal = getCartTotal(cartRestaurants);
   const tax = subtotal * 0.09;
   const deliveryFee = itemCount > 0 ? 2.99 : 0;
   const total = subtotal + tax + deliveryFee;
 
+  // isEmpty is determined by comparing itemCount to 0
   const isCartEmpty = itemCount === 0;
 
+  // check for loading
   if (loading) {
     return <p>Loading cart...</p>;
   }
 
+  // check for error
   if (error && cartItems.length === 0) {
     return <p className="no-results">{error}</p>;
   }
 
+  // uses Bootstrap CSS classes to style
   return (
     <main className="cart-page container py-5">
       <div className="row mb-4">
@@ -146,9 +172,9 @@ function Cart({ onCheckout }: CartProps) {
               <p className="text-muted mb-4">
                 You haven't added any food items to your cart yet.
               </p>
-              <a href="/" className="btn btn-primary">
+              {/* <a href="/" className="btn btn-primary">
                 Browse Restaurants
-              </a>
+              </a> */}
             </div>
           ) : (
             <>
