@@ -70,79 +70,96 @@ function RestaurantMenu() {
     return true;
   });
 
-  if (loading) {
-    return <p>Loading dishes...</p>;
-  }
-
-  if (error) {
-    return <p className="no-results">{error}</p>;
-  }
-
   return (
-    <div className="restaurant-menu">
-      <h1>{restaurant?.name}</h1>
-      <p>{restaurant?.description}</p>
+    <div className="restaurant-menu-page">
+      <header className="cart-header">
+        <a className="cart-brand" href="/" aria-label="Food Delivery home">
+          <span className="cart-brand-mark" aria-hidden="true">:)</span>
+          Food Delivery Service
+        </a>
+        <nav className="cart-header-actions" aria-label="Main navigation">
+          <Link className="btn header-cart-link" to="/cart">
+            Cart
+          </Link>
+          <Link className="btn header-login-link" to="/login">
+            Login
+          </Link>
+        </nav>
+      </header>
 
-      <div className="menu-filters">
-        <label>
-          Category:
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            {categories.map((c) => (
-              <option key={c} value={c}>{c}</option>
-            ))}
-          </select>
-        </label>
+      <main className="restaurant-menu">
+        {loading ? (
+          <p role="status">Loading dishes...</p>
+        ) : error ? (
+          <p className="no-results" role="alert">{error}</p>
+        ) : (
+          <>
+            <h1>{restaurant?.name}</h1>
+            <p>{restaurant?.description}</p>
 
-        <label>
-          Max Price: ${maxPrice}
-          <input
-            type="range"
-            min="0"
-            max="20"
-            step="1"
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(Number(e.target.value))}
-          />
-        </label>
+            <div className="menu-filters">
+              <label>
+                Category:
+                <select
+                  value={category}
+                  onChange={(e) => setCategory(e.target.value)}
+                >
+                  {categories.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
+              </label>
 
-        <label className="veg-toggle">
-          <input
-            type="checkbox"
-            checked={vegOnly}
-            onChange={(e) => setVegOnly(e.target.checked)}
-          />
-          Veg only
-        </label>
-      </div>
+              <label>
+                Max Price: ${maxPrice}
+                <input
+                  type="range"
+                  min="0"
+                  max="20"
+                  step="1"
+                  value={maxPrice}
+                  onChange={(e) => setMaxPrice(Number(e.target.value))}
+                />
+              </label>
 
-      <ul className="dish-list">
-        {filteredDishes.map((dish) => (
-          <li key={dish.id} className="dish-card">
-            <div>
-              <strong>{dish.name}</strong>
-              <span className="dish-meta">
-                {dish.category} · ${dish.price} · {dish.isVeg ? 'Veg' : 'Non-Veg'}
-              </span>
+              <label className="veg-toggle">
+                <input
+                  type="checkbox"
+                  checked={vegOnly}
+                  onChange={(e) => setVegOnly(e.target.checked)}
+                />
+                Veg only
+              </label>
             </div>
 
-            <Link
-              to={`/dishes/${dish.id}`}
-              className="view-details-link"
-            >
-              View Details
-            </Link>
-          </li>
-        ))}
-      </ul>
+            <ul className="dish-list">
+              {filteredDishes.map((dish) => (
+                <li key={dish.id} className="dish-card">
+                  <div>
+                    <strong>{dish.name}</strong>
+                    <span className="dish-meta">
+                      {dish.category} · ${dish.price} · {dish.isVeg ? 'Veg' : 'Non-Veg'}
+                    </span>
+                  </div>
 
-      {filteredDishes.length === 0 && (
-        <p className="no-results">
-          No dishes match the selected filters.
-        </p>
-      )}
+                  <Link
+                    to={`/dishes/${dish.id}`}
+                    className="view-details-link"
+                  >
+                    View Details
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            {filteredDishes.length === 0 && (
+              <p className="no-results">
+                No dishes match the selected filters.
+              </p>
+            )}
+          </>
+        )}
+      </main>
     </div>
   );
 }

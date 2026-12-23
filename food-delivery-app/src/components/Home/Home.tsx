@@ -16,19 +16,26 @@ function Home() {
 
   return (
     <div className="home-page">
-      <header className="home-header">
-        <Link className="home-brand" to="/">
-          Food Delivery App
-        </Link>
-        <h1 className="home-title">Food Delivery App</h1>
-        <Link className="btn btn-primary home-login" to="/login">
-          Login
-        </Link>
+      <header className="cart-header">
+        <a className="cart-brand" href="/" aria-label="Food Delivery home">
+          <span className="cart-brand-mark" aria-hidden="true">:)</span>
+          Food Delivery Service
+        </a>
+        <nav className="cart-header-actions" aria-label="Main navigation">
+          <Link className="btn header-cart-link" to="/cart">
+            Cart
+          </Link>
+          <Link className="btn header-login-link" to="/login">
+            Login
+          </Link>
+        </nav>
       </header>
 
       <main className="home-main">
         <h2>Restaurants</h2>
-        <Link to="/restaurants">Browse all restaurants</Link>
+        <Link className="home-browse-link" to="/restaurants">
+          Browse all restaurants
+        </Link>
         <ul className="restaurant-list">
           {restaurants.map((restaurant) => (
             <Restaurant key={restaurant.id} {...restaurant} />

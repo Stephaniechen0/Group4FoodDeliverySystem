@@ -26,7 +26,6 @@ function ProtectedRoutes() {
 
 function AppRoutes() {
   const navigate = useNavigate();
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
 
   return (
     <Routes>

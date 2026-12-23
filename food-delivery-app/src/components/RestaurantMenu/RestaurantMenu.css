@@ -1,30 +1,77 @@
+.restaurant-menu-page {
+  min-height: 100vh;
+  color: #282522;
+  background: #ffddc4;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
 .restaurant-menu {
   max-width: 800px;
-  margin: 2rem auto;
-  padding: 0 1rem;
-  font-family: system-ui, sans-serif;
+  margin: 0 auto;
+  padding: 2rem;
+  margin-top: 3.25rem;
+  margin-bottom: 4rem;
+  border: 1px solid #eeece8;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(48, 39, 31, 0.035);
 }
 
 .restaurant-menu h1 {
-  margin-bottom: 1rem;
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  font-weight: 750;
+  letter-spacing: -0.05em;
+}
+
+.restaurant-menu > p {
+  margin-bottom: 1.5rem;
+  color: #77736f;
+  line-height: 1.6;
 }
 
 .menu-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
-  align-items: center;
+  gap: 1rem;
+  align-items: flex-end;
   margin-bottom: 1.5rem;
-  padding: 1rem;
-  background: #f8f8f8;
-  border-radius: 8px;
+  padding: 1.15rem;
+  border: 1px solid #f0eeeb;
+  border-radius: 0.85rem;
+  background: #fffaf7;
 }
 
 .menu-filters label {
   display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: #66615d;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.menu-filters select {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #e6e2de;
+  border-radius: 0.65rem;
+  color: #282522;
+  background: #fff;
+}
+
+.menu-filters input[type="range"] {
+  width: 100%;
+  accent-color: #ef6b35;
+}
+
+.menu-filters .veg-toggle {
+  flex-direction: row;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
+  align-self: center;
 }
 
 .dish-list {
@@ -37,9 +84,11 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   padding: 1rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
+  border: 1px solid #eeece8;
+  border-radius: 0.85rem;
+  background: #fff;
   margin-bottom: 0.75rem;
 }
 
@@ -49,14 +98,17 @@
 }
 
 .dish-meta {
+  display: block;
+  margin-top: 0.3rem;
   font-size: 0.85rem;
-  color: #666;
+  color: #77736f;
 }
 
 .view-details-link {
-  color: #1976d2;
+  flex: 0 0 auto;
+  color: #d95625;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 650;
 }
 
 .view-details-link:hover {
@@ -64,6 +116,23 @@
 }
 
 .no-results {
-  color: #888;
+  margin: 1rem 0 0;
+  color: #77736f;
   font-style: italic;
+}
+
+@media (max-width: 575.98px) {
+  .restaurant-menu {
+    margin: 2rem 1rem 3rem;
+    padding: 1.25rem;
+  }
+
+  .menu-filters {
+    padding: 1rem;
+  }
+
+  .dish-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

@@ -1,22 +1,84 @@
+.restaurants-page {
+  min-height: 100vh;
+  color: #282522;
+  background: #ffddc4;
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.restaurants-page .home-main {
+  max-width: 1120px;
+  padding: 3.25rem 1.5rem 4rem;
+}
+
+.restaurants-title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
 .restaurant-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.25rem;
   margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid #eeece8;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(48, 39, 31, 0.035);
 }
 
 .restaurant-controls label {
   display: flex;
+  flex: 1 1 12rem;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.45rem;
   font-size: 0.9rem;
-  color: #444;
+  color: #66615d;
+  font-weight: 650;
 }
 
 .restaurant-controls input,
 .restaurant-controls select {
-  padding: 0.4rem 0.6rem;
-  font-size: 1rem;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  min-height: 2.9rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #e6e2de;
+  border-radius: 0.65rem;
+  color: #282522;
+  background: #fff;
+  font: inherit;
+}
+
+.restaurant-controls input:focus,
+.restaurant-controls select:focus {
+  border-color: #ef6b35;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(239, 107, 53, 0.16);
+}
+
+.restaurants-page .restaurant-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+}
+
+.restaurants-empty {
+  padding: 1.5rem;
+  border: 1px solid #eeece8;
+  border-radius: 1rem;
+  color: #77736f;
+  background: #fff;
+}
+
+@media (max-width: 575.98px) {
+  .restaurants-page .home-main {
+    padding-top: 2rem;
+  }
+
+  .restaurant-controls {
+    padding: 1.15rem;
+  }
 }

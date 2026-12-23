@@ -1,19 +1,47 @@
 .restaurant-card {
   list-style: none;
-  padding: 1rem 1.25rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  padding: 1.35rem;
+  border: 1px solid #eeece8;
+  border-radius: 1rem;
   background: #fff;
+  box-shadow: 0 4px 18px rgba(48, 39, 31, 0.035);
 }
 
-.restaurant-card h3 {
-  margin: 0 0 0.25rem;
-  font-size: 1.1rem;
+.restaurant-list .restaurant-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
 }
 
-.restaurant-card p {
+.restaurant-list .restaurant-card h3 {
   margin: 0;
-  color: #666;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.restaurant-list .restaurant-card p {
+  margin: 0;
+  color: #77736f;
+  font-size: 0.88rem;
+}
+
+.restaurant-list .restaurant-card .btn-primary {
+  min-height: 2.8rem;
+  margin-top: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid #ef6b35;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: #ef6b35;
+  font-weight: 650;
+}
+
+.restaurant-list .restaurant-card .btn-primary:hover,
+.restaurant-list .restaurant-card .btn-primary:focus-visible {
+  border-color: #d95625;
+  color: #fff;
+  background: #d95625;
 }
 
 .restaurant-rating {

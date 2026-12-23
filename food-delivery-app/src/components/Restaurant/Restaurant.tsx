@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import './Restaurant.css';
 
 export interface RestaurantData {
@@ -36,12 +37,18 @@ function Stars({ rating }: { rating: number }) {
   );
 }
 
-function Restaurant({ name, cuisine, rating }: RestaurantData) {
+function Restaurant({ id, name, cuisine, rating }: RestaurantData) {
   return (
     <li className="restaurant-card">
       <h3>{name}</h3>
       <p>{cuisine}</p>
       <Stars rating={rating} />
+      <Link
+        to={`/restaurants/${id}/menu`}
+        className="btn btn-primary"
+      >
+        View Menu
+      </Link>
     </li>
   );
 }

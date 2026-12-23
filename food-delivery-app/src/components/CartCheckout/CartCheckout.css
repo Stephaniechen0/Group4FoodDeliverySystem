@@ -8,6 +8,19 @@
   font-family: Inter, "Segoe UI", sans-serif;
 }
 
+.cart-page .btn-primary {
+  border-color: #ef6b35;
+  color: #fff;
+  background: #ef6b35;
+}
+
+.cart-page .btn-primary:hover,
+.cart-page .btn-primary:focus-visible {
+  border-color: #d95625;
+  color: #fff;
+  background: #d95625;
+}
+
 /* Make the peach background cover the entire browser */
 html,
 body,
@@ -62,6 +75,45 @@ body {
   font-size: 0.72rem;
   font-weight: 750;
   letter-spacing: 0.15em;
+}
+
+.cart-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.cart-header-actions .btn {
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.cart-header-actions .header-cart-link {
+  border: 1px solid #eeece8;
+  color: #282522;
+  background: #fff;
+}
+
+.cart-header-actions .header-cart-link:hover,
+.cart-header-actions .header-cart-link:focus-visible {
+  border-color: #ef6b35;
+  color: #d95625;
+}
+
+.cart-header-actions .header-login-link {
+  border: 1px solid #ef6b35;
+  color: #fff;
+  background: #ef6b35;
+}
+
+.cart-header-actions .header-login-link:hover,
+.cart-header-actions .header-login-link:focus-visible {
+  border-color: #d95625;
+  color: #fff;
+  background: #d95625;
 }
 
 .cart-container {
@@ -270,6 +322,15 @@ body {
   text-align: center;
 }
 
+.cart-state {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid #eeece8;
+  border-radius: 1rem;
+  color: #77736f;
+  background: #fff;
+}
+
 .checkout-page {
   max-width: 760px;
   padding-top: 4rem;
@@ -430,6 +491,19 @@ body {
 @media (max-width: 575.98px) {
   .cart-header {
     padding: 0 1.25rem;
+  }
+
+  .cart-header-actions {
+    gap: 0.4rem;
+  }
+
+  .cart-header-actions .btn {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .cart-brand {
+    font-size: 1rem;
   }
 
   .cart-container {
