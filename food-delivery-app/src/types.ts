@@ -7,10 +7,22 @@ export interface RestaurantData {
 }
 
 export interface DishData {
-  id: number;
-  restaurantId: number;
+  id: string;
+  restaurantId: string;
   name: string;
   category: string;
   price: number;
   isVeg: boolean;
+  description: string;
+}
+
+export interface CartItem {
+  id: string;
+  dishId: string;
+  restaurantId: string | number;
+  restaurantName: string;
+  name: string;
+  description?: string;
+  quantity: number;
+  price: number;
 }

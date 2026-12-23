@@ -1,86 +1,17 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, use } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import './DishDetails.css';
-
-interface Dish {
-  id: string;
-  restaurantId: string | number;
-  name: string;
-  category: string;
-  price: number;
-  isVeg: boolean;
-  description: string;
-}
-
-interface Restaurant {
-  id: string;
-  name: string;
-}
-
-interface CartItem {
-  id: string;
-  dishId: string;
-  restaurantId: string | number;
-  restaurantName: string;
-  name: string;
-  description?: string;
-  quantity: number;
-  price: number;
-}
+import { getDishById, getRestaurantById } from '../../services/RestaurantService';
+import { CartItem } from '../../types';
 
 function DishDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-
-  const [dish, setDish] = useState<Dish | null>(null);
-  const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
+  const dish = use(getDishById(id!));
+  const restaurant = use(getRestaurantById(dish.restaurantId));
   const [quantity, setQuantity] = useState(1);
   const [added, setAdded] = useState(false);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
   const [adding, setAdding] = useState(false);
-
-  // Fetch dish and restaurant details
-  useEffect(() => {
-    const fetchDish = async () => {
-      try {
-        setLoading(true);
-        setError('');
-
-        const response = await fetch(
-          `http://localhost:3001/dishes/${id}`
-        );
-
-        if (!response.ok) {
-          throw new Error('Failed to fetch dish');
-        }
-
-        const data: Dish = await response.json();
-        setDish(data);
-
-        const restaurantResponse = await fetch(
-          `http://localhost:3001/restaurants/${data.restaurantId}`
-        );
-
-        if (!restaurantResponse.ok) {
-          throw new Error('Failed to fetch restaurant');
-        }
-
-        const restaurantData: Restaurant =
-          await restaurantResponse.json();
-
-        setRestaurant(restaurantData);
-
-      } catch (error) {
-        setError('Unable to load dish details.');
-        console.error('Error fetching dish:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchDish();
-  }, [id]);
 
   // Add dish to cart
   const handleAddToCart = async () => {
@@ -88,7 +19,6 @@ function DishDetails() {
 
     try {
       setAdding(true);
-      setError('');
       setAdded(false);
 
       // Get all existing cart items
@@ -155,9 +85,7 @@ function DishDetails() {
       }
 
       setAdded(true);
-
     } catch (error) {
-      setError('Unable to add item to cart.');
       console.error('Error adding to cart:', error);
 
     } finally {
@@ -183,17 +111,6 @@ function DishDetails() {
       </header>
 
       <div className="container dish-details-container">
-        {loading ? (
-          <p className="dish-state" role="status">
-            Loading dish details...
-          </p>
-        ) : error && !dish ? (
-          <div className="alert alert-danger" role="alert">
-            {error}
-          </div>
-        ) : !dish ? (
-          <p className="dish-state">Dish not found.</p>
-        ) : (
           <section className="dish-details-card">
             <div className="dish-details-heading">
               <span className="cart-eyebrow">MENU ITEM</span>
@@ -257,14 +174,7 @@ function DishDetails() {
                 </button>
               </div>
             )}
-
-            {error && (
-              <div className="alert alert-danger dish-feedback" role="alert">
-                {error}
-              </div>
-            )}
           </section>
-        )}
       </div>
     </main>
   );

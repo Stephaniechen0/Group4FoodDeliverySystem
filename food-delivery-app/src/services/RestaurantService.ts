@@ -14,3 +14,7 @@ export async function getRestaurantById(id: string): Promise<RestaurantData> {
 export async function getDishesByRestaurantId(id: string): Promise<DishData[]> {
     return await fetchData(`${API_URL}/dishes?restaurantId=${id}`);
 }
+
+export async function getDishById(id: string): Promise<DishData> {
+    return await fetchData(`${API_URL}/dishes/${id}`);
+}
