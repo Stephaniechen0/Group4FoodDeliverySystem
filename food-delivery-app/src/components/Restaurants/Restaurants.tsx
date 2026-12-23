@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import Restaurant from "../Restaurant/Restaurant";
 import { Restaurant as Res } from "../../types";
 import { getAllRestaurants } from "../../services/RestaurantService";
+import { UseUser } from "../Context/UserContext";
 import "./Restaurants.css";
 
 type SortOrder = "none" | "high" | "low";
@@ -11,6 +12,7 @@ function Restaurants() {
   const [search, setSearch] = useState("");
   const [cuisine, setCuisine] = useState("all");
   const [sort, setSort] = useState<SortOrder>("none");
+  const { user, setUser } = UseUser();
 
   const [restaurants, setRestaurants] = useState<Res[]>([]);
 
@@ -39,21 +41,6 @@ function Restaurants() {
 
   return (
     <div className="restaurants-page">
-      <header className="cart-header">
-        <a className="cart-brand" href="/" aria-label="Food Delivery home">
-          <span className="cart-brand-mark" aria-hidden="true">:)</span>
-          Food Delivery Service
-        </a>
-        <nav className="cart-header-actions" aria-label="Main navigation">
-          <Link className="btn header-cart-link" to="/cart">
-            Cart
-          </Link>
-          <Link className="btn header-login-link" to="/login">
-            Login
-          </Link>
-        </nav>
-      </header>
-
       <main className="home-main">
         <h1 className="restaurants-title">Browse Restaurants</h1>
         <form

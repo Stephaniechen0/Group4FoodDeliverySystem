@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { UseUser } from '../Context/UserContext';
 import './RestaurantMenu.css';
 
 interface Restaurant {
@@ -20,6 +21,7 @@ interface Dish {
 
 function RestaurantMenu() {
   const { id } = useParams();
+  const { user, setUser } = UseUser();
 
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [dishes, setDishes] = useState<Dish[]>([]);
@@ -72,21 +74,6 @@ function RestaurantMenu() {
 
   return (
     <div className="restaurant-menu-page">
-      <header className="cart-header">
-        <a className="cart-brand" href="/" aria-label="Food Delivery home">
-          <span className="cart-brand-mark" aria-hidden="true">:)</span>
-          Food Delivery Service
-        </a>
-        <nav className="cart-header-actions" aria-label="Main navigation">
-          <Link className="btn header-cart-link" to="/cart">
-            Cart
-          </Link>
-          <Link className="btn header-login-link" to="/login">
-            Login
-          </Link>
-        </nav>
-      </header>
-
       <main className="restaurant-menu">
         {loading ? (
           <p role="status">Loading dishes...</p>

@@ -118,6 +118,29 @@
       "price": 12,
       "quantity": 1,
       "id": 1
+    },
+    {
+      "dishId": "5",
+      "restaurantId": 2,
+      "restaurantName": "Spice Garden",
+      "name": "Paneer Tikka",
+      "price": 10,
+      "quantity": 1,
+      "id": 2
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Stephanie",
+      "email": "sc@example.com",
+      "password": "password"
+    },
+    {
+      "id": "2",
+      "name": "Joshua",
+      "email": "jb@example.com",
+      "password": "password"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
