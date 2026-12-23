@@ -38,6 +38,19 @@ export function getCartTotal(restaurants: CartRestaurant[]): number {
   }, 0);
 }
 
+function CartHeader() {
+  return (
+    <header className="cart-header">
+      <a className="cart-brand" href="/" aria-label="Food Delivery home">
+        <span className="cart-brand-mark" aria-hidden="true">:)</span>
+        Food Delivery Service
+      </a>
+
+      <span className="cart-header-label">CART</span>
+    </header>
+  );
+}
+
 function Cart({ onCheckout }: CartProps) {
   // creates empty cart
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
@@ -144,137 +157,152 @@ function Cart({ onCheckout }: CartProps) {
 
   // check for loading
   if (loading) {
-    return <p>Loading cart...</p>;
+    return (
+      <main className="cart-page min-vh-100">
+        <CartHeader />
+        <div className="container cart-container">
+          <p className="cart-state" role="status">Loading cart...</p>
+        </div>
+      </main>
+    );
   }
 
   // check for error
   if (error && cartItems.length === 0) {
-    return <p className="no-results">{error}</p>;
+    return (
+      <main className="cart-page min-vh-100">
+        <CartHeader />
+        <div className="container cart-container">
+          <p className="cart-state" role="alert">{error}</p>
+        </div>
+      </main>
+    );
   }
 
   // uses Bootstrap CSS classes to style
   return (
-    <main className="cart-page container py-5">
-      <div className="row mb-4">
-        <div className="col-12">
-          <h1 className="fw-bold">Your Cart</h1>
-          <p className="text-muted">
-            Review your items before checking out.
-          </p>
-        </div>
-      </div>
+    <main className="cart-page min-vh-100">
+      <CartHeader />
 
-      <div className="row g-4 align-items-start">
-        <section className="col-lg-8">
-          {isCartEmpty ? (
-            <div className="empty-cart text-center p-5 border rounded">
-              <h3 className="fw-bold mb-3">Your cart is empty</h3>
-              <p className="text-muted mb-4">
-                You haven't added any food items to your cart yet.
-              </p>
-              {/* <a href="/" className="btn btn-primary">
-                Browse Restaurants
-              </a> */}
-            </div>
-          ) : (
-            <>
-              {cartRestaurants.map((restaurant) => (
-                <div
-                  className="restaurant-card card mb-4"
-                  key={restaurant.id}
-                >
-                  <div className="card-body">
-                    <h4 className="fw-bold mb-3">
-                      {restaurant.name}
-                    </h4>
-
-                    {restaurant.items.map((item) => (
-                      <div
-                        className="cart-item d-flex justify-content-between align-items-center border-bottom py-3"
-                        key={item.id}
-                      >
-                        <div>
-                          <h6 className="mb-1">{item.name}</h6>
-
-                          <p className="text-muted mb-0">
-                            {item.description}
-                          </p>
-
-                          <p className="text-muted mb-0">
-                            Quantity: {item.quantity}
-                          </p>
-
-                          <p className="mb-0">
-                            {formatCurrency(item.price)} each
-                          </p>
-                        </div>
-
-                        <div className="text-end">
-                          <p className="fw-semibold">
-                            {formatCurrency(item.price * item.quantity)}
-                          </p>
-
-                          <button
-                            className="btn btn-outline-danger btn-sm"
-                            onClick={() => handleRemoveItem(item.id)}
-                          >
-                            Remove
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </>
-          )}
-        </section>
-
-        <aside className="col-lg-4">
-          <div className="order-summary card">
-            <div className="card-body">
-              <h4 className="fw-bold mb-4">Order Summary</h4>
-
-              <div className="d-flex justify-content-between mb-3">
-                <span>Items ({itemCount})</span>
-                <span>{formatCurrency(subtotal)}</span>
-              </div>
-
-              <div className="d-flex justify-content-between mb-3">
-                <span>Delivery Fee</span>
-                <span>{formatCurrency(deliveryFee)}</span>
-              </div>
-
-              <div className="d-flex justify-content-between mb-3">
-                <span>Estimated Tax (9%)</span>
-                <span>{formatCurrency(tax)}</span>
-              </div>
-
-              <hr />
-
-              <div className="d-flex justify-content-between mb-4">
-                <h5 className="fw-bold">Total</h5>
-                <h5 className="fw-bold">
-                  {formatCurrency(total)}
-                </h5>
-              </div>
-
-              <button
-                className="btn btn-primary w-100"
-                disabled={isCartEmpty}
-                onClick={onCheckout}
-              >
-                Proceed to Checkout
-              </button>
-
-              {isCartEmpty && (
-                <p className="text-muted text-center small mt-3 mb-0">
-                  Add items to your cart to proceed.
-                </p>
-              )}
-            </div>
+      <div className="container cart-container">
+        <div className="row mb-4">
+          <div className="col-12">
+            <h1 className="fw-bold">Your Cart</h1>
+            <p className="text-muted">
+              Review your items before checking out.
+            </p>
           </div>
-        </aside>
+        </div>
+
+        <div className="row g-4 align-items-start">
+          <section className="col-lg-8">
+            {isCartEmpty ? (
+              <div className="empty-cart text-center p-5 border rounded">
+                <h3 className="fw-bold mb-3">Your cart is empty</h3>
+                <p className="text-muted mb-4">
+                  You haven't added any food items to your cart yet.
+                </p>
+              </div>
+            ) : (
+              <>
+                {cartRestaurants.map((restaurant) => (
+                  <div
+                    className="restaurant-card card mb-4"
+                    key={restaurant.id}
+                  >
+                    <div className="card-body">
+                      <h4 className="fw-bold mb-3">
+                        {restaurant.name}
+                      </h4>
+
+                      {restaurant.items.map((item) => (
+                        <div
+                          className="cart-item d-flex justify-content-between align-items-center border-bottom py-3"
+                          key={item.id}
+                        >
+                          <div>
+                            <h6 className="mb-1">{item.name}</h6>
+
+                            <p className="text-muted mb-0">
+                              {item.description}
+                            </p>
+
+                            <p className="text-muted mb-0">
+                              Quantity: {item.quantity}
+                            </p>
+
+                            <p className="mb-0">
+                              {formatCurrency(item.price)} each
+                            </p>
+                          </div>
+
+                          <div className="text-end">
+                            <p className="fw-semibold">
+                              {formatCurrency(item.price * item.quantity)}
+                            </p>
+
+                            <button
+                              className="btn btn-outline-danger btn-sm"
+                              onClick={() => handleRemoveItem(item.id)}
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </>
+            )}
+          </section>
+
+          <aside className="col-lg-4">
+            <div className="order-summary card">
+              <div className="card-body">
+                <h4 className="fw-bold mb-4">Order Summary</h4>
+
+                <div className="d-flex justify-content-between mb-3">
+                  <span>Items ({itemCount})</span>
+                  <span>{formatCurrency(subtotal)}</span>
+                </div>
+
+                <div className="d-flex justify-content-between mb-3">
+                  <span>Delivery Fee</span>
+                  <span>{formatCurrency(deliveryFee)}</span>
+                </div>
+
+                <div className="d-flex justify-content-between mb-3">
+                  <span>Estimated Tax (9%)</span>
+                  <span>{formatCurrency(tax)}</span>
+                </div>
+
+                <hr />
+
+                <div className="d-flex justify-content-between mb-4">
+                  <h5 className="fw-bold">Total</h5>
+                  <h5 className="fw-bold">
+                    {formatCurrency(total)}
+                  </h5>
+                </div>
+
+                <button
+                  className="btn btn-primary w-100"
+                  disabled={isCartEmpty}
+                  onClick={onCheckout}
+                >
+                  Proceed to Checkout
+                </button>
+
+                {isCartEmpty && (
+                  <p className="text-muted text-center small mt-3 mb-0">
+                    Add items to your cart to proceed.
+                  </p>
+                )}
+              </div>
+            </div>
+          </aside>
+        </div>
       </div>
     </main>
   );

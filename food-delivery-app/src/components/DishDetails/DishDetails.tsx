@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import './DishDetails.css';
 
 interface Dish {
@@ -165,89 +165,108 @@ function DishDetails() {
     }
   };
 
-  // Loading state
-  if (loading) {
-    return <p>Loading dish details...</p>;
-  }
-
-  // Error state
-  if (error && !dish) {
-    return <p className="no-results">{error}</p>;
-  }
-
-  // Dish not found
-  if (!dish) {
-    return <p>Dish not found.</p>;
-  }
-
   return (
-    <div className="dish-details">
-      <h1>{dish.name}</h1>
+    <main className="cart-page dish-details-page min-vh-100">
+      <header className="cart-header">
+        <a className="cart-brand" href="/" aria-label="Food Delivery home">
+          <span className="cart-brand-mark" aria-hidden="true">:)</span>
+          Food Delivery Service
+        </a>
+        <nav className="dish-header-actions" aria-label="Main navigation">
+          <Link className="btn dish-header-cart" to="/cart">
+            Cart
+          </Link>
+          <Link className="btn btn-primary dish-header-login" to="/login">
+            Login
+          </Link>
+        </nav>
+      </header>
 
-      <p className="text-muted">{restaurant?.name}</p>
-
-      <p className="dish-description">
-        {dish.description}
-      </p>
-
-      <div className="dish-info">
-        <span>
-          <strong>Category:</strong> {dish.category}
-        </span>
-
-        <span>
-          <strong>Price:</strong> ${dish.price}
-        </span>
-
-        <span>
-          <strong>Type:</strong> {dish.isVeg ? 'Veg' : 'Non-Veg'}
-        </span>
-      </div>
-
-      <div className="cart-controls">
-        <label>
-          Quantity:
-
-          <input
-            type="number"
-            min="1"
-            value={quantity}
-            onChange={(e) =>
-              setQuantity(
-                Math.max(1, Number(e.target.value))
-              )
-            }
-          />
-        </label>
-
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          disabled={adding}
-        >
-          {adding ? 'Adding...' : 'Add to Cart'}
-        </button>
-      </div>
-
-      {added && (
-        <div>
-          <p className="added-message">
-            Added to cart!
+      <div className="container dish-details-container">
+        {loading ? (
+          <p className="dish-state" role="status">
+            Loading dish details...
           </p>
+        ) : error && !dish ? (
+          <div className="alert alert-danger" role="alert">
+            {error}
+          </div>
+        ) : !dish ? (
+          <p className="dish-state">Dish not found.</p>
+        ) : (
+          <section className="dish-details-card">
+            <div className="dish-details-heading">
+              <span className="cart-eyebrow">MENU ITEM</span>
+              <h1>{dish.name}</h1>
+              <p className="text-muted">{restaurant?.name}</p>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => navigate('/cart')}
-          >
-            View Cart
-          </button>
-        </div>
-      )}
+            <p className="dish-description">{dish.description}</p>
 
-      {error && (
-        <p className="no-results">{error}</p>
-      )}
-    </div>
+            <div className="dish-info" aria-label="Dish information">
+              <div className="dish-info-item">
+                <span>Category</span>
+                <strong>{dish.category}</strong>
+              </div>
+              <div className="dish-info-item">
+                <span>Price</span>
+                <strong>${dish.price.toFixed(2)}</strong>
+              </div>
+              <div className="dish-info-item">
+                <span>Type</span>
+                <strong>{dish.isVeg ? 'Veg' : 'Non-Veg'}</strong>
+              </div>
+            </div>
+
+            <div className="dish-order-row">
+              <div className="dish-quantity">
+                <label className="form-label" htmlFor="dish-quantity">
+                  Quantity
+                </label>
+                <input
+                  className="form-control"
+                  id="dish-quantity"
+                  type="number"
+                  min="1"
+                  value={quantity}
+                  onChange={(e) =>
+                    setQuantity(Math.max(1, Number(e.target.value)))
+                  }
+                />
+              </div>
+
+              <button
+                className="btn dish-add-button"
+                type="button"
+                onClick={handleAddToCart}
+                disabled={adding}
+              >
+                {adding ? 'Adding...' : 'Add to Cart'}
+              </button>
+            </div>
+
+            {added && (
+              <div className="alert alert-success dish-feedback" role="status">
+                <span>Added to cart!</span>
+                <button
+                  className="btn btn-link dish-view-cart"
+                  type="button"
+                  onClick={() => navigate('/cart')}
+                >
+                  View Cart
+                </button>
+              </div>
+            )}
+
+            {error && (
+              <div className="alert alert-danger dish-feedback" role="alert">
+                {error}
+              </div>
+            )}
+          </section>
+        )}
+      </div>
+    </main>
   );
 }
 

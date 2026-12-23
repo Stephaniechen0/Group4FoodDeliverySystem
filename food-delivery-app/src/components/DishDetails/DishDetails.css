@@ -1,57 +1,229 @@
-.dish-details {
-  max-width: 600px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 10px;
-  font-family: system-ui, sans-serif;
+.dish-details-page {
+  color: #282522;
 }
 
-.dish-details h1 {
-  margin-top: 0;
+.dish-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.dish-header-cart,
+.dish-header-login {
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.dish-header-cart {
+  border: 1px solid #eeece8;
+  color: #282522;
+  background: #fff;
+}
+
+.dish-header-cart:hover,
+.dish-header-cart:focus-visible {
+  border-color: #ef6b35;
+  color: #d95625;
+}
+
+.dish-header-login {
+  border: 1px solid #ef6b35;
+  color: #fff;
+  background: #ef6b35;
+}
+
+.dish-header-login:hover,
+.dish-header-login:focus-visible {
+  border-color: #d95625;
+  color: #fff;
+  background: #d95625;
+}
+
+.dish-details-container {
+  max-width: 760px;
+  padding-top: 3.25rem;
+  padding-bottom: 4rem;
+}
+
+.dish-details-card {
+  padding: 2rem;
+  border: 1px solid #eeece8;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 18px rgba(48, 39, 31, 0.035);
+}
+
+.dish-details-heading {
+  margin-bottom: 1.5rem;
+}
+
+.dish-details-heading h1 {
+  margin: 0.45rem 0;
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+}
+
+.dish-details-heading p {
+  margin: 0;
+  color: #77736f;
 }
 
 .dish-description {
-  color: #555;
-  line-height: 1.5;
+  margin-bottom: 1.5rem;
+  color: #66615d;
+  line-height: 1.65;
 }
 
 .dish-info {
-  display: flex;
-  gap: 1.5rem;
-  margin: 1rem 0;
-  font-size: 0.95rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0;
 }
 
-.cart-controls {
+.dish-info-item {
   display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 1rem;
+  border: 1px solid #f0eeeb;
+  border-radius: 0.75rem;
+  background: #fffaf7;
+}
+
+.dish-info-item span {
+  color: #85807b;
+  font-size: 0.78rem;
+}
+
+.dish-info-item strong {
+  overflow-wrap: anywhere;
+  font-size: 0.92rem;
+}
+
+.dish-order-row {
+  display: flex;
+  align-items: flex-end;
   gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #eeece8;
+}
+
+.dish-quantity {
+  width: 7rem;
+}
+
+.dish-quantity .form-label {
+  margin-bottom: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.dish-quantity .form-control {
+  min-height: 3rem;
+  border-color: #e6e2de;
+  border-radius: 0.65rem;
+}
+
+.dish-quantity .form-control:focus {
+  border-color: #ef6b35;
+  box-shadow: 0 0 0 0.2rem rgba(239, 107, 53, 0.16);
+}
+
+.dish-add-button,
+.dish-add-button:active {
+  min-height: 3rem;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.7rem;
+  color: #fff;
+  background: #ef6b35;
+  font-weight: 700;
+}
+
+.dish-add-button:hover,
+.dish-add-button:focus-visible {
+  color: #fff;
+  background: #d95625;
+}
+
+.dish-add-button:disabled {
+  color: #fff;
+  background: #d95625;
+  opacity: 0.7;
+}
+
+.dish-feedback {
+  display: flex;
   align-items: center;
-  margin-top: 1.5rem;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
 }
 
-.cart-controls input {
-  width: 60px;
-  margin-left: 0.5rem;
-  padding: 0.3rem;
+.dish-view-cart {
+  flex: 0 0 auto;
+  padding: 0;
+  color: #d95625;
+  font-weight: 650;
+  text-decoration: none;
 }
 
-.cart-controls button {
-  padding: 0.5rem 1.25rem;
-  background: #1976d2;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-weight: 500;
+.dish-view-cart:hover,
+.dish-view-cart:focus-visible {
+  color: #a83c17;
 }
 
-.cart-controls button:hover {
-  background: #1565c0;
+.dish-state {
+  margin: 0;
+  padding: 1.5rem;
+  border: 1px solid #eeece8;
+  border-radius: 1rem;
+  background: #fff;
+  color: #77736f;
 }
 
-.added-message {
-  color: green;
-  margin-top: 0.75rem;
-  font-weight: 500;
+.dish-details-container > .alert {
+  margin: 0;
+}
+
+@media (max-width: 575.98px) {
+  .dish-details-page .cart-brand {
+    font-size: 1rem;
+  }
+
+  .dish-header-actions {
+    gap: 0.4rem;
+  }
+
+  .dish-header-cart,
+  .dish-header-login {
+    padding: 0.45rem 0.7rem;
+    font-size: 0.82rem;
+  }
+
+  .dish-details-container {
+    padding-top: 2rem;
+  }
+
+  .dish-details-card {
+    padding: 1.25rem;
+  }
+
+  .dish-info {
+    grid-template-columns: 1fr;
+  }
+
+  .dish-order-row {
+    align-items: stretch;
+  }
+
+  .dish-add-button {
+    flex: 1;
+  }
 }

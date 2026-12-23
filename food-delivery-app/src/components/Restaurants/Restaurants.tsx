@@ -39,17 +39,23 @@ function Restaurants() {
 
   return (
     <div className="restaurants-page">
-      <header className="home-header">
-        <Link className="home-brand" to="/">
-          Food Delivery App
-        </Link>
-        <h1 className="home-title">Restaurants</h1>
-        <Link className="btn btn-primary home-login" to="/login">
-          Login
-        </Link>
+      <header className="cart-header">
+        <a className="cart-brand" href="/" aria-label="Food Delivery home">
+          <span className="cart-brand-mark" aria-hidden="true">:)</span>
+          Food Delivery Service
+        </a>
+        <nav className="cart-header-actions" aria-label="Main navigation">
+          <Link className="btn header-cart-link" to="/cart">
+            Cart
+          </Link>
+          <Link className="btn header-login-link" to="/login">
+            Login
+          </Link>
+        </nav>
       </header>
 
       <main className="home-main">
+        <h1 className="restaurants-title">Browse Restaurants</h1>
         <form
           className="restaurant-controls"
           onSubmit={(e) => e.preventDefault()}
@@ -91,7 +97,7 @@ function Restaurants() {
         </form>
 
         {visible.length === 0 ?
-          <p>No restaurants match your filters.</p>
+          <p className="restaurants-empty">No restaurants match your filters.</p>
         : <ul className="restaurant-list">
             {visible.map((restaurant) => (
               <Restaurant key={restaurant.id} {...restaurant} />
