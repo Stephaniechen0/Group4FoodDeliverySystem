@@ -17,11 +17,13 @@ import Login from './components/Login/Login';
 import Cart from './components/CartCheckout/Cart';
 import Checkout from './components/CartCheckout/Checkout';
 import NotFound from './components/NotFound/NotFound';
+import { UserProvider, UseUser } from './components/Context/UserContext';
+import Layout from "./components/Layout/Layout";
 
 function ProtectedRoutes() {
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
+  const { user } = UseUser();
 
-  return isLoggedIn ? <Outlet /> : <Navigate to="/" replace />;
+  return user ? <Outlet /> : <Navigate to="/login" replace />;
 }
 
 function AppRoutes() {
@@ -29,13 +31,17 @@ function AppRoutes() {
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/restaurants" element={<Restaurants />} />
-      <Route path="/login" element={<Login />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/restaurants" element={<Restaurants />} />
+
+        <Route element={<ProtectedRoutes />}>
+          <Route path="/restaurants/:id/menu" element={<RestaurantMenu />} />
+          <Route path="/dishes/:id" element={<DishDetails />} />
+        </Route>
+      </Route>
 
       <Route element={<ProtectedRoutes />}>
-        <Route path="/restaurants/:id/menu" element={<RestaurantMenu />} />
-        <Route path="/dishes/:id" element={<DishDetails />} />
         <Route
           path="/cart"
           element={<Cart onCheckout={() => navigate("/checkout")} />}
@@ -46,6 +52,7 @@ function AppRoutes() {
         />
       </Route>
 
+      <Route path="/login" element={<Login />} />
       <Route path="*" element={<NotFound />} />
     </Routes>
   );
@@ -53,9 +60,11 @@ function AppRoutes() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <UserProvider>
+      <BrowserRouter>
+        <AppRoutes />
+      </BrowserRouter>
+    </UserProvider>
   );
 }
 

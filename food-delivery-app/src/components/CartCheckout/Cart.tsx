@@ -1,4 +1,6 @@
 import { useState, useEffect } from 'react';
+import { Link } from "react-router-dom";
+
 import './CartCheckout.css';
 
 interface CartItem {
@@ -41,10 +43,14 @@ export function getCartTotal(restaurants: CartRestaurant[]): number {
 function CartHeader() {
   return (
     <header className="cart-header">
-      <a className="cart-brand" href="/" aria-label="Food Delivery home">
+      <Link
+        to="/"
+        className="cart-brand"
+        aria-label="Food Delivery home"
+      >
         <span className="cart-brand-mark" aria-hidden="true">:)</span>
         Food Delivery Service
-      </a>
+      </Link>
 
       <span className="cart-header-label">CART</span>
     </header>

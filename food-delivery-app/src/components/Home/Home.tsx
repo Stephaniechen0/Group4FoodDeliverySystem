@@ -4,9 +4,11 @@ import "./Home.css";
 import { useEffect, useState } from "react";
 import { Restaurant as Res } from "../../types";
 import { getAllRestaurants } from "../../services/RestaurantService";
+import { UseUser } from "../Context/UserContext";
 
 function Home() {
   const [restaurants, setRestaurants] = useState<Res[]>([]);
+  const { user, setUser } = UseUser();
 
   useEffect(() => {
     (async function () {
@@ -16,21 +18,6 @@ function Home() {
 
   return (
     <div className="home-page">
-      <header className="cart-header">
-        <a className="cart-brand" href="/" aria-label="Food Delivery home">
-          <span className="cart-brand-mark" aria-hidden="true">:)</span>
-          Food Delivery Service
-        </a>
-        <nav className="cart-header-actions" aria-label="Main navigation">
-          <Link className="btn header-cart-link" to="/cart">
-            Cart
-          </Link>
-          <Link className="btn header-login-link" to="/login">
-            Login
-          </Link>
-        </nav>
-      </header>
-
       <main className="home-main">
         <h2>Restaurants</h2>
         <Link className="home-browse-link" to="/restaurants">

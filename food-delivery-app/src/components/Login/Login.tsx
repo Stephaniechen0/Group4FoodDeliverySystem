@@ -1,17 +1,31 @@
 import type { FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { UseUser } from '../Context/UserContext';
+import { loginUser } from '../../services/UserService';
 import './Login.css';
 
 function Login() {
   const navigate = useNavigate();
+  const { setUser } = UseUser();
 
-  const handleSubmit = async () => {
-    // Validate login credentials here
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    // prevent submit/reload
+    event.preventDefault();
 
-    // If login is successful:
-    localStorage.setItem('isLoggedIn', 'true');
+    const formData = new FormData(event.currentTarget);
 
-    navigate('/restaurants/1/menu');
+    const email = formData.get('email') as string;
+    const password = formData.get('password') as string;
+
+    try {
+      const user = await loginUser({ email, password });
+
+      setUser(user);
+
+      navigate('/');
+    } catch (error) {
+      console.error('Login failed:', error);
+    }
   };
 
   return (

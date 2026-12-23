@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import type { FormEvent } from 'react';
 import { formatCurrency, getCartTotal } from './Cart';
+import { Link } from "react-router-dom";
 
 import './CartCheckout.css';
 
@@ -169,10 +170,14 @@ function Checkout({ onBack }: CheckoutProps) {
   return (
     <main className="cart-page min-vh-100">
       <header className="cart-header">
-        <a className="cart-brand" href="/" aria-label="Food Delivery home">
+        <Link
+          to="/"
+          className="cart-brand"
+          aria-label="Food Delivery home"
+        >
           <span className="cart-brand-mark" aria-hidden="true">:)</span>
           Food Delivery Service
-        </a>
+        </Link>
 
         <span className="cart-header-label">CHECKOUT</span>
       </header>
