@@ -1,4 +1,4 @@
-import { useState, useEffect, use } from 'react';
+import { useState, use } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import './DishDetails.css';
 import { getDishById, getRestaurantById } from '../../services/RestaurantService';

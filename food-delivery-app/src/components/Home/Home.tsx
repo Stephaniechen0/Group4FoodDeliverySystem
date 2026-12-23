@@ -41,7 +41,7 @@ function Home() {
 
       <main className="home-main">
         <h2>Restaurants</h2>
-        <Link to="/restaurants">Browse all restaurants</Link>
+        <Link className="btn btn-primary" to="/restaurants">Browse all restaurants</Link>
         <Suspense fallback={<p>Loading restaurants...</p>}>
           <ErrorBoundary fallback={<p>Failed to load restaurants.</p>}>
             <HomeRestaurantList prom={getAllRestaurants()} />
