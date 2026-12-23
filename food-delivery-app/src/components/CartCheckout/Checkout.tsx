@@ -21,6 +21,7 @@ interface CartRestaurant {
   items: CartItem[];
 }
 
+// no parameters, returns void
 interface CheckoutProps {
   onBack: () => void;
 }
@@ -81,20 +82,25 @@ function isCardExpired(month: number, twoDigitYear: number): boolean {
 }
 
 function Checkout({ onBack }: CheckoutProps) {
+  // stores current cart, starts as empty array
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
+  // sets payment message as empty initially
   const [paymentMessage, setPaymentMessage] = useState('');
+  // sets error message as empty initially
   const [paymentError, setPaymentError] = useState('');
 
-  // Fetch cart items from JSON Server
+  // Fetch cart items from JSON Server using side effect
   useEffect(() => {
     const fetchCart = async () => {
       try {
         const response = await fetch('http://localhost:3001/cartItems');
 
+        // throws if failure
         if (!response.ok) {
           throw new Error('Failed to fetch cart');
         }
 
+        // sets the cart items with items from JSON
         const data: CartItem[] = await response.json();
         setCartItems(data);
       } catch (error) {
@@ -102,10 +108,12 @@ function Checkout({ onBack }: CheckoutProps) {
       }
     };
 
+    // calls fetchCart
     fetchCart();
   }, []);
 
-  // Group cart items by restaurant
+  // Group cart items by restaurant, adds items to the restaurant
+  // same as cart.tsx logic
   const cartRestaurants: CartRestaurant[] = Object.values(
     cartItems.reduce((groups, item) => {
       if (!groups[item.restaurantId]) {
@@ -122,11 +130,13 @@ function Checkout({ onBack }: CheckoutProps) {
     }, {} as Record<string, CartRestaurant>)
   );
 
+  // counts items in cart
   const itemCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+  // calculate subtotal, tax, delivery, total
   const subtotal = getCartTotal(cartRestaurants);
   const tax = subtotal * 0.09;
   const deliveryFee = itemCount > 0 ? 2.99 : 0;
@@ -134,19 +144,23 @@ function Checkout({ onBack }: CheckoutProps) {
 
   // Handle payment submission
   function handlePayment(event: FormEvent<HTMLFormElement>) {
+    // don't refresh page
     event.preventDefault();
+    // set empty error and message
     setPaymentError('');
     setPaymentMessage('');
 
+    // set error if can't validate payment
     const error = validatePaymentDetails(new FormData(event.currentTarget));
-
     if (error) {
       setPaymentError(error);
       return;
     }
 
+    // resets form at success
     event.currentTarget.reset();
 
+    // sets message if successful
     setPaymentMessage(
       'Payment successful in demo mode. No charge was made.'
     );
