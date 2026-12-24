@@ -3,7 +3,6 @@ import {
   BrowserRouter,
   Routes,
   Route,
-  Link,
   useNavigate,
   Navigate,
   Outlet,
@@ -20,7 +19,7 @@ import NotFound from './components/NotFound/NotFound';
 import { UserProvider, UseUser } from './components/Context/UserContext';
 import Layout from "./components/Layout/Layout";
 
-function ProtectedRoutes() {
+export function ProtectedRoutes() {
   const { user } = UseUser();
 
   return user ? <Outlet /> : <Navigate to="/login" replace />;
