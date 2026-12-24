@@ -116,7 +116,7 @@
       "restaurantName": "Italian Corner",
       "name": "Margherita Pizza",
       "price": 12,
-      "quantity": 1,
+      "quantity": 5,
       "id": 1
     },
     {
@@ -125,7 +125,7 @@
       "restaurantName": "Spice Garden",
       "name": "Paneer Tikka",
       "price": 10,
-      "quantity": 1,
+      "quantity": 2,
       "id": 2
     }
   ],

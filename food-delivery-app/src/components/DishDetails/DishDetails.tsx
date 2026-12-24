@@ -32,7 +32,6 @@ interface CartItem {
 function DishDetails() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { user, setUser } = UseUser();
 
   const [dish, setDish] = useState<Dish | null>(null);
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
