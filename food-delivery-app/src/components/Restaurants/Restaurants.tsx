@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
 import Restaurant from "../Restaurant/Restaurant";
 import { Restaurant as Res } from "../../types";
 import { getAllRestaurants } from "../../services/RestaurantService";
-import { UseUser } from "../Context/UserContext";
 import "./Restaurants.css";
 
 type SortOrder = "none" | "high" | "low";
@@ -12,7 +10,6 @@ function Restaurants() {
   const [search, setSearch] = useState("");
   const [cuisine, setCuisine] = useState("all");
   const [sort, setSort] = useState<SortOrder>("none");
-  const { user, setUser } = UseUser();
 
   const [restaurants, setRestaurants] = useState<Res[]>([]);
 
