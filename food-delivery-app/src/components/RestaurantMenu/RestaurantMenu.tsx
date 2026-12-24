@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { UseUser } from '../Context/UserContext';
 import './RestaurantMenu.css';
 
 interface Restaurant {
@@ -21,7 +20,6 @@ interface Dish {
 
 function RestaurantMenu() {
   const { id } = useParams();
-  const { user, setUser } = UseUser();
 
   const [restaurant, setRestaurant] = useState<Restaurant | null>(null);
   const [dishes, setDishes] = useState<Dish[]>([]);
