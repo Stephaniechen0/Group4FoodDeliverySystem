@@ -16,3 +16,19 @@
 ## Prompt: Add placeholder restaurants data
 
 > Populate db.json with a list of restaurants. They should each have an id, a name, a cuisine type, and a rating out of five.
+
+## Prompt: Login page using TypeScript and React
+
+> You are an experienced React, JavaScript, and TypeScript developer. Create a simple login page for a food-delivery service using bootstrap. Explain and provide reasoning.
+
+## Prompt: Cart and Checkout page with input validation
+
+> You are an experienced React, JavaScript, and TypeScript developer. Create a credit card input section underneath my checkout that does input validation. Create a button underneath that says "Pay Now" and gives a response if the payment was successful. Explain and provide reasoning.
+
+## Match the styling for all of my webpages
+
+> You are an experienced JavaScript, TypeScript, and React developer. Refactor my code to match the styling of my Cart, Checkout, and Login pages. Keep the header bar at the top. Explain and provide reasoning.
+
+## Create a Jest test case for Login and DishDetails page
+
+> You are an experienced JavaScript, TypeScript, React, and Jest developer. Create a test case where users should navigate to home when they successfully log in, a test case where logged out users attempting to access the cart should be redirected to the login page, a test case where logged in users should be allowed access to the cart page, and a test case where pressing an “Add to Cart” button displays an “Added to cart!” success message. Explain and provide reasoning.
