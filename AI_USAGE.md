@@ -32,3 +32,7 @@
 ## Create a Jest test case for Login and DishDetails page
 
 > You are an experienced JavaScript, TypeScript, React, and Jest developer. Create a test case where users should navigate to home when they successfully log in, a test case where logged out users attempting to access the cart should be redirected to the login page, a test case where logged in users should be allowed access to the cart page, and a test case where pressing an “Add to Cart” button displays an “Added to cart!” success message. Explain and provide reasoning.
+
+## Restaurant CRUD endpoints in Spring Boot
+
+> Create CRUD endpoints in the food-delivery-server for restaurants. This project is using Spring Boot and Spring Web. Make a Service interface, and service implementation, a repository (that for now stores restaurants in an in-memory list), a Restaurant class in entity, and a controller that creates http endpoints under /api/restaurant. Use the db.json file for fields and data. The data should be added to the repository on creation. Add this prompt to AI_USAGE.md when finished.
