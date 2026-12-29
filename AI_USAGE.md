@@ -40,3 +40,7 @@
 ## User CRUD endpoints in Spring Boot
 
 > Add CRUD endpoints for users to the food-delivery-server project. Follow the same coding style as the existing endpoint. Take the data (to be populated in the list the repository keeps) and fields from the db.json file. Add this prompt to AI_USAGE.md when finished.
+
+## Combine React frontend with Spring backend
+
+> You are an experienced JavaScript, TypeScript, React, and Spring developer. Using my food delivery server project and my food delivery app project, combine my React frontend with my Spring backend. Explain and provide reasoning.
