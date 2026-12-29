@@ -36,3 +36,7 @@
 ## Restaurant CRUD endpoints in Spring Boot
 
 > Create CRUD endpoints in the food-delivery-server for restaurants. This project is using Spring Boot and Spring Web. Make a Service interface, and service implementation, a repository (that for now stores restaurants in an in-memory list), a Restaurant class in entity, and a controller that creates http endpoints under /api/restaurant. Use the db.json file for fields and data. The data should be added to the repository on creation. Add this prompt to AI_USAGE.md when finished.
+
+## User CRUD endpoints in Spring Boot
+
+> Add CRUD endpoints for users to the food-delivery-server project. Follow the same coding style as the existing endpoint. Take the data (to be populated in the list the repository keeps) and fields from the db.json file. Add this prompt to AI_USAGE.md when finished.
