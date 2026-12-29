@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { UseUser } from '../Context/UserContext';
+import { useParams, useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../../services/api';
 import './DishDetails.css';
 
 interface Dish {
@@ -10,7 +10,7 @@ interface Dish {
   category: string;
   price: number;
   isVeg: boolean;
-  description: string;
+  description?: string;
 }
 
 interface Restaurant {
@@ -19,11 +19,11 @@ interface Restaurant {
 }
 
 interface CartItem {
-  id: string;
-  dishId: string;
+  id: number;
+  dishId: number;
   restaurantId: string | number;
   restaurantName: string;
-  name: string;
+  dishName: string;
   description?: string;
   quantity: number;
   price: number;
@@ -49,7 +49,7 @@ function DishDetails() {
         setError('');
 
         const response = await fetch(
-          `http://localhost:3001/dishes/${id}`
+          `${API_BASE_URL}/dishes/${id}`
         );
 
         if (!response.ok) {
@@ -60,7 +60,7 @@ function DishDetails() {
         setDish(data);
 
         const restaurantResponse = await fetch(
-          `http://localhost:3001/restaurants/${data.restaurantId}`
+          `${API_BASE_URL}/restaurant/${data.restaurantId}`
         );
 
         if (!restaurantResponse.ok) {
@@ -94,7 +94,7 @@ function DishDetails() {
 
       // Get all existing cart items
       const response = await fetch(
-        'http://localhost:3001/cartItems'
+        `${API_BASE_URL}/cart`
       );
 
       if (!response.ok) {
@@ -113,7 +113,7 @@ function DishDetails() {
       if (existingItem) {
         // Update the existing item's quantity
         const cartResponse = await fetch(
-          `http://localhost:3001/cartItems/${existingItem.id}`,
+          `${API_BASE_URL}/cart/${existingItem.id}`,
           {
             method: 'PATCH',
             headers: {
@@ -132,17 +132,17 @@ function DishDetails() {
       } else {
         // Add a new item if it does not exist
         const cartResponse = await fetch(
-          'http://localhost:3001/cartItems',
+          `${API_BASE_URL}/cart`,
           {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
-              dishId: dish.id,
+              dishId: Number(dish.id),
               restaurantId: dish.restaurantId,
               restaurantName: restaurant.name,
-              name: dish.name,
+              dishName: dish.name,
               description: dish.description,
               price: dish.price,
               quantity: quantity

@@ -1,15 +1,16 @@
 import { useState, useEffect } from 'react';
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from '../../services/api';
 
 import './CartCheckout.css';
 
 interface CartItem {
-  id: string;
-  dishId: string;
+  id: number;
+  dishId: number;
   restaurantId: string;
   restaurantName: string;
-  name: string;
-  description: string;
+  dishName: string;
+  description?: string;
   quantity: number;
   price: number;
 }
@@ -70,7 +71,7 @@ function Cart({ onCheckout }: CartProps) {
       setError('');
 
       // fetch cart
-      const response = await fetch('http://localhost:3001/cartItems');
+      const response = await fetch(`${API_BASE_URL}/cart`);
 
       // throw if failure
       if (!response.ok) {
@@ -95,11 +96,11 @@ function Cart({ onCheckout }: CartProps) {
     fetchCart();
   }, []);
 
-  const handleRemoveItem = async (itemId: string) => {
+  const handleRemoveItem = async (itemId: number) => {
     try {
       // fetch cart to delete from json server cart
       const response = await fetch(
-        `http://localhost:3001/cartItems/${itemId}`,
+        `${API_BASE_URL}/cart/${itemId}`,
         {
           method: 'DELETE'
         }
@@ -227,7 +228,7 @@ function Cart({ onCheckout }: CartProps) {
                           key={item.id}
                         >
                           <div>
-                            <h6 className="mb-1">{item.name}</h6>
+                            <h6 className="mb-1">{item.dishName}</h6>
 
                             <p className="text-muted mb-0">
                               {item.description}

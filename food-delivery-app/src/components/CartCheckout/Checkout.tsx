@@ -2,16 +2,17 @@ import { useState, useEffect } from 'react';
 import type { FormEvent } from 'react';
 import { formatCurrency, getCartTotal } from './Cart';
 import { Link } from "react-router-dom";
+import { API_BASE_URL } from '../../services/api';
 
 import './CartCheckout.css';
 
 interface CartItem {
-  id: string;
-  dishId: string;
+  id: number;
+  dishId: number;
   restaurantId: string;
   restaurantName: string;
-  name: string;
-  description: string;
+  dishName: string;
+  description?: string;
   quantity: number;
   price: number;
 }
@@ -94,7 +95,7 @@ function Checkout({ onBack }: CheckoutProps) {
   useEffect(() => {
     const fetchCart = async () => {
       try {
-        const response = await fetch('http://localhost:3001/cartItems');
+        const response = await fetch(`${API_BASE_URL}/cart`);
 
         // throws if failure
         if (!response.ok) {
@@ -209,7 +210,7 @@ function Checkout({ onBack }: CheckoutProps) {
                     key={item.id}
                   >
                     <span>
-                      {item.quantity} × {item.name}
+                      {item.quantity} × {item.dishName}
                     </span>
 
                     <span>

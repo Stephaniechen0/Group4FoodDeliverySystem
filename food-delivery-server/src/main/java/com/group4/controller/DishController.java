@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -29,8 +30,14 @@ public class DishController {
 	}
 
 	@GetMapping
-	public List<Dish> getAllDishes() {
-		return dishService.getAllDishes();
+	public List<Dish> getAllDishes(@RequestParam(required = false) Integer restaurantId) {
+		List<Dish> dishes = dishService.getAllDishes();
+		if (restaurantId == null) {
+			return dishes;
+		}
+		return dishes.stream()
+				.filter(dish -> dish.getRestaurantId() == restaurantId)
+				.toList();
 	}
 
 	@GetMapping("/{id}")

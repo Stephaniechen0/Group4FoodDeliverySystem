@@ -1,7 +1,7 @@
 package com.group4.entity;
 
 public class CartItem {
-	private int id;
+	private Integer id;
 	private int dishId;
 	private int restaurantId;
 	private String restaurantName;
@@ -13,7 +13,7 @@ public class CartItem {
 		
 	}
 	
-	public CartItem(int id, int dishId, int restaurantId, String restaurantName, String dishName, double price, int quantity) {
+	public CartItem(Integer id, int dishId, int restaurantId, String restaurantName, String dishName, double price, int quantity) {
 		super();
 		this.id = id;
 		this.dishId = dishId;
@@ -24,11 +24,11 @@ public class CartItem {
 		this.quantity = quantity;
 	}
 	
-	public int getId() {
+	public Integer getId() {
 		return id;
 	}
 
-	public void setId(int id) {
+	public void setId(Integer id) {
 		this.id = id;
 	}
 

@@ -12,6 +12,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import com.group4.entity.User;
 import com.group4.service.UserService;
@@ -24,6 +26,15 @@ public class UserController {
 
 	public UserController(UserService service) {
 		this.service = service;
+	}
+
+	public record LoginRequest(String email, String password) {
+	}
+
+	@PostMapping("/login")
+	public User login(@RequestBody LoginRequest credentials) {
+		return service.authenticate(credentials.email(), credentials.password())
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
 	}
 
 	@GetMapping
