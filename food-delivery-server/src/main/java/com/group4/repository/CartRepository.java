@@ -10,7 +10,8 @@ import com.group4.entity.CartItem;
 
 @Repository
 public class CartRepository {
-	private static final List<CartItem> items = new ArrayList<CartItem>();
+	private final List<CartItem> items = new ArrayList<>();
+	private int nextId = 1;
 	
 	public List<CartItem> loadCartItems() {
 		return new ArrayList<CartItem>(items);
@@ -53,6 +54,7 @@ public class CartRepository {
 	}
 	
 	public CartItem saveCartItem(CartItem item) {
+		item.setId(nextId++);
 		items.add(item);
 		return item;
 	}

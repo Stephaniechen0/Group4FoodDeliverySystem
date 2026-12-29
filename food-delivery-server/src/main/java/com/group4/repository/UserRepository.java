@@ -3,6 +3,7 @@ package com.group4.repository;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+import java.util.Objects;
 
 import org.springframework.stereotype.Repository;
 
@@ -30,6 +31,13 @@ public class UserRepository {
 	public synchronized Optional<User> findById(String id) {
 		return users.stream()
 				.filter(user -> user.getId().equals(id))
+				.findFirst();
+	}
+
+	public synchronized Optional<User> findByEmailAndPassword(String email, String password) {
+		return users.stream()
+				.filter(user -> Objects.equals(user.getEmail(), email)
+						&& Objects.equals(user.getPassword(), password))
 				.findFirst();
 	}
 

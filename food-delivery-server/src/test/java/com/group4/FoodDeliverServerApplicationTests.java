@@ -9,5 +9,4 @@ class FoodDeliverServerApplicationTests {
 	@Test
 	void contextLoads() {
 	}
-
 }

@@ -1,154 +1,85 @@
-# Food Delivery Service
+# Group 4 Food Delivery System
 
-A responsive food delivery web application built with React and TypeScript. Users can browse restaurants, explore menu items, and interact with a food ordering interface.
+A food delivery application with a React and TypeScript frontend and a Spring Boot REST API. The frontend and backend are separate projects in this folder and communicate through HTTP requests.
 
-## Features
+## Project structure
 
-### Restaurant Browsing
-- Browse available restaurants.
-- Retrieve restaurant data from the backend.
-- Dynamically display restaurant information.
-
-### Menu & Dishes
-- View restaurant menu items.
-- Navigate between restaurant and menu pages.
-- View individual dish details.
-
-### Shopping Cart
-- Add dishes to the shopping cart.
-- Manage cart items and quantities.
-- Share cart state across components using React Context API.
-
-### Navigation & User Interface
-- Client-side navigation using React Router.
-- Reusable and modular React components.
-- Responsive user interface.
-- Form validation and conditional rendering.
-
-### Testing
-- Unit testing with Jest.
-- Component testing using React Testing Library.
-
-## Tech Stack
-
-| Technology | Purpose |
+| Folder | Application |
 |---|---|
-| React 19 | Frontend UI |
-| TypeScript | Static typing |
-| JavaScript / JSX | Application logic |
-| HTML5 | Page structure |
-| CSS3 | Styling |
-| Bootstrap 5 | Responsive styling and UI components |
-| React Router 6 | Client-side navigation |
-| Axios | HTTP requests |
-| React Context API | Shared application state |
-| JSON Server | Mock REST API |
-| Jest | Testing framework |
-| React Testing Library | Component testing |
+| `food-delivery-app` | React frontend |
+| `food-delivery-server` | Spring Boot backend |
 
 ## Prerequisites
 
-Make sure you have the following installed:
+- Node.js and npm
+- Java 17
+- The included Maven wrapper (`mvnw.cmd`)
 
-- [Node.js](https://nodejs.org/)
-- npm (included with Node.js)
-- Git
+## Run locally
 
-## Installation & Setup
+Start the backend first in a PowerShell terminal:
 
-### 1. Clone the Repository
-
-```bash
-git clone <repository-url>
+```powershell
+.\mvnw.cmd spring-boot:run
 ```
 
-Navigate into the project directory:
+Run this command from the `food-delivery-server` folder. Wait until Spring reports that Tomcat started on port `8080`. Leave this terminal running.
 
-```bash
-cd food-delivery-app
-```
+In a second PowerShell terminal, start the frontend:
 
-### 2. Install Dependencies
-
-Install the required project dependencies:
-
-```bash
+```powershell
 npm install
-```
-
-### 3. Start the Backend Server
-
-The application uses JSON Server as a mock REST API, with `db.json` serving as the data source.
-
-Run:
-
-```bash
-npm run server
-```
-
-The backend will run at:
-
-```text
-http://localhost:3001
-```
-
-Example API endpoint:
-
-```text
-http://localhost:3001/restaurants
-```
-
-### 4. Start the Frontend
-
-Open a second terminal in the project directory.
-
-Run:
-
-```bash
 npm start
 ```
 
-The React development server will run at:
+Run these commands from the `food-delivery-app` folder. Open [http://localhost:3000](http://localhost:3000). The Create React App development proxy forwards the frontend's `/api` requests to Spring at `http://localhost:8080`. Keep both servers running. The old JSON Server is no longer used.
 
-```text
-http://localhost:3000
+### Demo sign-in accounts
+
+- `sc@example.com` / `password`
+- `jb@example.com` / `password`
+
+## Backend API and Swagger
+
+The backend API base URL is `http://localhost:8080`. Swagger UI is available at [http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html); the generated OpenAPI document is at [http://localhost:8080/v3/api-docs](http://localhost:8080/v3/api-docs).
+
+Use **Try it out** in Swagger to send requests. Use `POST` to create a record, `PUT` to replace an existing record, and `PATCH` where supported to update selected fields. For example, `POST /api/restaurant` accepts:
+
+```json
+{
+  "name": "Sample Cafe",
+  "cuisine": "Cafe",
+  "rating": 4.2
+}
 ```
 
-### 5. Access the Application
+Then call `GET /api/restaurant` to see the restaurant.
 
-Open your browser and navigate to:
+| Feature | Endpoints |
+|---|---|
+| Restaurants | `GET/POST /api/restaurant`; `GET/PUT/DELETE /api/restaurant/{id}` |
+| Dishes | `GET /api/dishes`; `GET /api/dishes?restaurantId=1`; `GET/PUT/PATCH/DELETE /api/dishes/{id}`; `POST /api/dishes` |
+| Users | `GET/POST /api/user`; `GET/PUT/DELETE /api/user/{id}`; `POST /api/user/login` |
+| Cart | `GET/POST /api/cart`; `GET/PUT/PATCH/DELETE /api/cart/{id}` |
 
-```text
-http://localhost:3000
+The backend starts with sample restaurants, dishes, and demo users. Cart and other changes are held in memory and reset when Spring restarts.
+
+## Frontend API configuration
+
+The frontend uses the relative `/api` base path in development and the proxy in `food-delivery-app/package.json`. For a separately hosted frontend, set `REACT_APP_API_URL` to the backend API base URL, including `/api`, at build time (for example, `https://api.example.com/api`).
+
+## Tests and build
+
+Run the frontend tests and production build from `food-delivery-app`:
+
+```powershell
+npm test -- --watchAll=false
+npm run build
 ```
 
-**Important:** Both the frontend and backend servers must be running simultaneously for the application to retrieve backend data.
+Run these commands from the `food-delivery-app` folder. Run backend tests from `food-delivery-server`:
 
-## API Configuration
-
-The application uses Axios to communicate with the JSON Server backend.
-
-Base URL:
-
-```typescript
-const API_URL = 'http://localhost:3001';
+```powershell
+.\mvnw.cmd test
 ```
 
-## Running Tests
-
-Run the test suite using:
-
-```bash
-npm test
-```
-
-The project uses Jest and React Testing Library to test React components and application behavior.
-
-## Project Notes
-
-- JSON Server uses `db.json` as its mock database.
-- The backend runs on port 3001.
-- The React frontend runs on port 3000 by default.
-- Axios handles HTTP requests between the frontend and backend.
-- React Router manages client-side navigation.
-- React Context API manages shared application state.

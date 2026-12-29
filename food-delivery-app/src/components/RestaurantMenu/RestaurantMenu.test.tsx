@@ -98,10 +98,10 @@ describe('Loading the menu', () => {
 
     expect(mockFetch).toHaveBeenCalledTimes(2);
     expect(mockFetch).toHaveBeenCalledWith(
-      'http://localhost:3001/restaurants/1',
+      '/api/restaurant/1',
     );
     expect(mockFetch).toHaveBeenCalledWith(
-      'http://localhost:3001/dishes?restaurantId=1',
+      '/api/dishes?restaurantId=1',
     );
   });
 
@@ -140,7 +140,7 @@ describe('Load failures', () => {
     consoleError.mockRestore();
   });
 
-  test.each(['/restaurants/', '/dishes'])(
+  test.each(['/api/restaurant/', '/api/dishes'])(
     'shows an error when the %s request is not ok',
     async (failingPath) => {
       mockFetch.mockImplementation(async (url: string) =>

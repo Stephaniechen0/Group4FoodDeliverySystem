@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
+import { API_BASE_URL } from '../../services/api';
 import './RestaurantMenu.css';
 
 interface Restaurant {
   id: string;
   name: string;
   cuisine: string;
-  description: string;
+  description?: string;
 }
 
 interface Dish {
@@ -36,8 +37,8 @@ function RestaurantMenu() {
         setError('');
 
         const [restaurantResponse, dishesResponse] = await Promise.all([
-          fetch(`http://localhost:3001/restaurants/${id}`),
-          fetch(`http://localhost:3001/dishes?restaurantId=${id}`)
+          fetch(`${API_BASE_URL}/restaurant/${id}`),
+          fetch(`${API_BASE_URL}/dishes?restaurantId=${id}`)
         ]);
 
         if (!restaurantResponse.ok || !dishesResponse.ok) {

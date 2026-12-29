@@ -11,6 +11,8 @@ public interface UserService {
 
 	Optional<User> getUserById(String id);
 
+	Optional<User> authenticate(String email, String password);
+
 	User createUser(User user);
 
 	Optional<User> updateUser(String id, User user);

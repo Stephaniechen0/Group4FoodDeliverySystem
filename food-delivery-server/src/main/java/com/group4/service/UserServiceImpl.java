@@ -28,6 +28,11 @@ public class UserServiceImpl implements UserService {
 	}
 
 	@Override
+	public Optional<User> authenticate(String email, String password) {
+		return repository.findByEmailAndPassword(email, password);
+	}
+
+	@Override
 	public User createUser(User user) {
 		// The repository assigns ids, so ignore any id sent by the client
 		user.setId(null);
